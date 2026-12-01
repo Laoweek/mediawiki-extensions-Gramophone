@@ -25,7 +25,7 @@ jobs:
       # are dev dependencies: the build tools run here and on contributors' machines, and lucide
       # is bundled into resources/dist. To accept one, add it to an osv-scanner.toml next to the
       # lockfile, with a reason and an ignoreUntil date. A lockfile that is missing fails the scan.
-      - uses: google/osv-scanner-action/osv-scanner-action@a345acffa64b0eaede81a3d9aae6141214d9c8fc # v2.6.0
+      - uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
         with:
           scan-args: |-
             scan
