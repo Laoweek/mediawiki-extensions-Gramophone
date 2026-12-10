@@ -8,7 +8,3 @@ allowBuilds:
 # evidence (trusted publisher, provenance) than an earlier release.
 minimumReleaseAge: 10080
 trustPolicy: no-downgrade
-# Exact versions let in before they are 7 days old. Remove each entry once
-# that version is older than 7 days. lucide 1.51.0 was published 2026-10-03.
-minimumReleaseAgeExclude:
-  - lucide@1.51.0
