@@ -21,8 +21,8 @@ docker exec "$NAME" sh -ec '
 	version=$(grep -m1 -o "MW_VERSION'"'"', '"'"'[0-9.]*" includes/Defines.php | grep -o "[0-9][0-9.]*$")
 	# Composer is pinned and checked against the sha256 published on getcomposer.org/download and
 	# on the GitHub release. Change the version and the hash together.
-	composer_version=2.10.3
-	composer_sha256=7a2d379d5b8ffdaa028580ef26494c36d2feef4b178d3dd1473a4dbc5e17c8d6
+	composer_version=2.11.3
+	composer_sha256=04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec
 	curl -fsSL --retry 4 --retry-all-errors "https://getcomposer.org/download/$composer_version/composer.phar" -o /usr/local/bin/composer
 	echo "$composer_sha256  /usr/local/bin/composer" | sha256sum -c --quiet -
 	chmod +x /usr/local/bin/composer
