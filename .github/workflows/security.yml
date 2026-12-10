@@ -25,7 +25,7 @@ jobs:
       # are dev dependencies: the build tools run here and on contributors' machines, and lucide
       # is bundled into resources/dist. To accept one, add it to an osv-scanner.toml next to the
       # lockfile, with a reason and an ignoreUntil date. A lockfile that is missing fails the scan.
-      - uses: google/osv-scanner-action/osv-scanner-action@a345acffa64b0eaede81a3d9aae6141214d9c8fc # v2.6.0
+      - uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
         with:
           scan-args: |-
             scan
@@ -43,7 +43,7 @@ jobs:
         with:
           persist-credentials: false
       # Findings become annotations. No SARIF upload, so no code scanning and no extra permission.
-      - uses: zizmorcore/zizmor-action@cc914d7f3750a2d13d75c7f184a1060aa0e9d482 # v0.6.4
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           advanced-security: false
           annotations: true
