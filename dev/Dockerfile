@@ -1,8 +1,8 @@
-# MediaWiki 1.43.x on PHP 8.4.
-# The official mediawiki:1.43 image ships PHP 8.3, so this image rebuilds the
+# MediaWiki 1.47.x on PHP 8.4.
+# The official mediawiki:1.47 image ships PHP 8.3, so this image rebuilds the
 # same stack on php:8.4-apache and copies the MediaWiki tree from the official
 # image. Build steps follow the official mediawiki Dockerfile.
-ARG MW_IMAGE=mediawiki:1.43
+ARG MW_IMAGE=mediawiki:1.47
 FROM ${MW_IMAGE} AS mw
 
 FROM php:8.4-apache

@@ -1,6 +1,6 @@
 # Gramophone dev wiki
 
-A small MediaWiki 1.43 wiki on your computer for trying out the extension and for checking it
+A small MediaWiki 1.47 wiki on your computer for trying out the extension and for checking it
 in a real wiki with a real browser. It is set up like a typical Chinese fan wiki: the interface
 is in Chinese (zh-cn), uploads come from a second address with CORS, computers get legacy
 Vector and phones get Citizen. The page text is in English.
@@ -211,7 +211,7 @@ want.
 | Path | What |
 |---|---|
 | `compose.yaml` | the services `mediawiki`, `uploads` (nginx) and the `ffmpeg` tool |
-| `Dockerfile` | MediaWiki 1.43 on PHP 8.4 |
+| `Dockerfile` | MediaWiki 1.47 on PHP 8.4 |
 | `Dockerfile.ffmpeg` | Alpine with ffmpeg, for `media.mjs` |
 | `config/LocalSettings.php`, `config/LocalSettings.dev.php` | the settings: the installer's output, then the dev wiki's own |
 | `nginx/templates/default.conf.template` | ports 8144 and 8145 |

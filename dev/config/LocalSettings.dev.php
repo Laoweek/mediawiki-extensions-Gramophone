@@ -37,7 +37,7 @@ $wgThumbLimits = [ 120, 150, 180, 200, 250, 300 ];
 // dropped, its hidemissing buttons are not checked and its audio does not autoplay.
 $wgAllowExternalImagesFrom = [ 'http://127.0.0.1:8144/' ];
 
-// Skins. Desktop default is legacy Vector (the "vector" key is legacy Vector in 1.43).
+// Skins. Desktop default is legacy Vector (the "vector" key is legacy Vector in 1.47).
 $wgDefaultSkin = 'vector';
 if ( is_file( "$IP/skins/Citizen/skin.json" ) ) {
 	wfLoadSkin( 'Citizen' );
@@ -50,6 +50,9 @@ if ( is_file( "$IP/extensions/MobileFrontend/extension.json" ) ) {
 	wfLoadExtension( 'MobileFrontend' );
 	$wgMFAutodetectMobileView = true;
 	$wgDefaultMobileSkin = is_file( "$IP/skins/Citizen/skin.json" ) ? 'citizen' : 'minerva';
+	// MobileFrontend folds the sections. When Citizen folds them as well, each undoes the
+	// other's toggle and no section opens.
+	$wgCitizenEnableCollapsibleSections = false;
 }
 
 // TabberNeue, for players inside tabs that start hidden.

@@ -307,7 +307,7 @@ async function hydration( page ) {
 // Opens MobileFrontend sections and collapsed tables and boxes. Clicks again until the skin's
 // scripts have set up the toggles and everything is open.
 async function unfold( page ) {
-	const folded = '#mw-content-text [aria-expanded="false"][aria-controls^="content-collapsible-block"], .mw-collapsible.mw-collapsed';
+	const folded = '#mw-content-text .mf-collapsible-toggle[aria-expanded="false"], .mw-collapsible.mw-collapsed';
 	await page.waitForFunction( ( sel ) => {
 		const left = document.querySelectorAll( sel );
 		left.forEach( ( el ) => {

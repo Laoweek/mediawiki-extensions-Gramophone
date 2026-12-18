@@ -11,7 +11,7 @@ send. For code changes, this page explains the layout and the checks.
 | `resources/dist/gramophone.js`, `resources/dist/gramophone.player.js` | the player code, built from `client/` and committed so wikis need no build step: `gramophone.js` is the module `ext.gramophone` (every tag), `gramophone.player.js` the module `ext.gramophone.player` (full and one-line players) |
 | `tests/` | parser tests (`tests/parser/gramophoneParserTests.txt`) and PHPUnit tests |
 | `client/` | the player UI in TypeScript, drawn in Shadow DOM, compiled to ES2019 |
-| `dev/` | a local MediaWiki 1.43 wiki with demo pages and a browser check |
+| `dev/` | a local MediaWiki 1.47 wiki with demo pages and a browser check |
 | `scripts/php-test.sh` | the PHP checks in a throwaway MediaWiki container |
 | `docs/contract.md` | how the PHP side and the player talk, and what must change together |
 

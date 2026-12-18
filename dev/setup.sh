@@ -73,7 +73,7 @@ if ! mw test -f /var/www/data/LocalSettings.php; then
 			--server="$GRAMOPHONE_DEV_SERVER" --scriptpath="" --lang=zh-cn \
 			--confpath=/var/www/data --passfile=/tmp/gramophone-dev-pass \
 			--skins=MinervaNeue,MonoBook,Timeless,Vector \
-			--extensions=CategoryTree,Cite,CiteThisPage,CodeEditor,Echo,Gadgets,ImageMap,InputBox,Interwiki,Linter,LoginNotify,MultimediaViewer,Nuke,ParserFunctions,Poem,ReplaceText,Thanks,VisualEditor,WikiEditor \
+			--extensions=CategoryTree,Cite,CiteThisPage,CodeEditor,Echo,Gadgets,ImageMap,InputBox,Linter,LoginNotify,MultimediaViewer,Nuke,ParserFunctions,Poem,ReplaceText,Thanks,VisualEditor,WikiEditor \
 			"Gramophone Dev" "$0"
 		status=$?
 		rm -f /tmp/gramophone-dev-pass

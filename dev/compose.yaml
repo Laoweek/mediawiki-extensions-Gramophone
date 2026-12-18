@@ -1,4 +1,4 @@
-# Local MediaWiki 1.43 test wiki for the Gramophone extension.
+# Local MediaWiki 1.47 test wiki for the Gramophone extension.
 # Start it with ./setup.sh (see README.md).
 name: gramophone-dev
 
@@ -7,7 +7,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: gramophone-dev-mediawiki:1.43-php8.4
+    image: gramophone-dev-mediawiki:1.47-php8.4
     container_name: gramophone-dev-mediawiki
     restart: unless-stopped
     ports:
