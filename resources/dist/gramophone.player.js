@@ -87,17 +87,17 @@ var row_default = ':host{display:block;container-type:inline-size}.pill{position
 // src/styles/slider.css
 var slider_default = "@supports (color: color-mix(in srgb,red 50%,blue)){:host{--hover-fill: color-mix(in srgb, var(--fg) 10%, transparent)}}.slider{--p: 0;--b: 0;--h: 0;--t: .875rem;position:relative;display:flex;flex:1 1 auto;align-items:center;min-width:2.5rem;height:1.25rem;outline:none;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none}.slider-track{position:relative;width:100%;height:.25rem;overflow:hidden;border-radius:9999px;background:var(--track);transition:height .15s}.slider:hover .slider-track,.slider.dragging .slider-track{height:.375rem}.slider-buffer,.slider-hover,.slider-range{position:absolute;top:0;bottom:0;left:0;border-radius:inherit}.slider-buffer{right:0;background:var(--buffered);transform:translate(calc(var(--b) * 100% - 100%))}.slider-hover{width:calc(var(--h) * 100%);background:var(--hover-fill, rgb(0 0 0 / .1));opacity:0}.slider.hovering .slider-hover{opacity:1}.slider-range{right:0;background:var(--range);transform:translate(calc(var(--p) * 100% - 100%))}.slider-thumb{position:absolute;top:50%;left:calc(var(--p) * (100% - var(--t)));width:var(--t);height:var(--t);margin-top:calc(var(--t) / -2);border:1.5px solid var(--range);border-radius:50%;background:var(--thumb);box-shadow:0 1px 3px #0000002e;transition:transform .12s,opacity .15s,box-shadow .15s}.slider:hover .slider-thumb,.slider.dragging .slider-thumb{transform:scale(1.12)}.slider:focus-visible .slider-thumb{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ring)}.slider[aria-disabled=true]{cursor:default}.slider[aria-disabled=true]:focus-visible{border-radius:.25rem;outline:2px solid var(--ring);outline-offset:2px}.slider[aria-disabled=true] .slider-thumb,.slider[aria-disabled=true] .slider-hover,.slider[aria-disabled=true] .slider-tip{opacity:0}.slider-tip{position:absolute;bottom:calc(100% + .375rem);left:var(--x, 0);padding:.125rem .375rem;border-radius:.375rem;background:var(--fg);color:var(--bg);font-size:.6875rem;line-height:1rem;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%);transition:opacity .1s}.slider.hovering .slider-tip,.slider.dragging .slider-tip{opacity:1}@media(prefers-reduced-motion:reduce){.slider-track,.slider-thumb{transition:none}}@media(forced-colors:active){.slider-track{outline:1px solid CanvasText}.slider-range{background:Highlight}.slider-thumb{border-color:CanvasText;background:Canvas}}";
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/check.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/check.mjs
 var Check = [["path", { d: "M20 6 9 17l-5-5" }]];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/eighth-notes.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/eighth-notes.mjs
 var EighthNotes = [
   ["path", { d: "M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" }],
   ["circle", { cx: "18", cy: "16", r: "3" }],
   ["circle", { cx: "6", cy: "19", r: "3" }]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/list-music.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/list-music.mjs
 var ListMusic = [
   ["path", { d: "M16 5H3" }],
   ["path", { d: "M11 12H3" }],
@@ -106,10 +106,10 @@ var ListMusic = [
   ["circle", { cx: "18", cy: "16", r: "3" }]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/loader-circle.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/loader-circle.mjs
 var LoaderCircle = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56" }]];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/mic-vocal.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/mic-vocal.mjs
 var MicVocal = [
   ["path", { d: "m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12" }],
   [
@@ -119,7 +119,7 @@ var MicVocal = [
   ["circle", { cx: "16", cy: "7", r: "5" }]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/repeat-1.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/repeat-1.mjs
 var Repeat1 = [
   ["path", { d: "m17 2 4 4-4 4" }],
   ["path", { d: "M3 11v-1a4 4 0 0 1 4-4h14" }],
@@ -128,7 +128,7 @@ var Repeat1 = [
   ["path", { d: "M11 10h1v4" }]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/repeat.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/repeat.mjs
 var Repeat = [
   ["path", { d: "m17 2 4 4-4 4" }],
   ["path", { d: "M3 11v-1a4 4 0 0 1 4-4h14" }],
@@ -136,7 +136,7 @@ var Repeat = [
   ["path", { d: "M21 13v1a4 4 0 0 1-4 4H3" }]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/skip-back.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/skip-back.mjs
 var SkipBack = [
   [
     "path",
@@ -147,7 +147,7 @@ var SkipBack = [
   ["path", { d: "M3 20V4" }]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/skip-forward.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/skip-forward.mjs
 var SkipForward = [
   ["path", { d: "M21 4v16" }],
   [
@@ -156,7 +156,7 @@ var SkipForward = [
   ]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/volume-1.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/volume-1.mjs
 var Volume1 = [
   [
     "path",
@@ -167,7 +167,7 @@ var Volume1 = [
   ["path", { d: "M16 9a5 5 0 0 1 0 6" }]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/volume-2.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/volume-2.mjs
 var Volume2 = [
   [
     "path",
@@ -179,7 +179,7 @@ var Volume2 = [
   ["path", { d: "M19.364 18.364a9 9 0 0 0 0-12.728" }]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/volume-x.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/volume-x.mjs
 var VolumeX = [
   [
     "path",
@@ -191,7 +191,7 @@ var VolumeX = [
   ["path", { d: "m16.5 9.5 5 5" }]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/volume.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/volume.mjs
 var Volume = [
   [
     "path",
@@ -266,7 +266,7 @@ function decode(buf) {
 async function readCapped(res, max) {
   let tooLarge = () => new Error("larger than " + max + " bytes");
   if (Number(res.headers.get("Content-Length")) > max) throw tooLarge();
-  let reader = res.body && typeof res.body.getReader == "function" ? res.body.getReader() : null;
+  let reader = res.body ? res.body.getReader() : null;
   if (!reader) {
     let buf = await res.arrayBuffer();
     if (buf.byteLength > max) throw tooLarge();

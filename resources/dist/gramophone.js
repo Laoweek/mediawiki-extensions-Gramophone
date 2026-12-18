@@ -416,17 +416,17 @@ function prune() {
   for (let x of engines) x.host.isConnected || x.destroy();
 }
 function watchDocument(e, on) {
-  on ? watched.add(e) : watched.delete(e), watched.size && !observer && typeof MutationObserver != "undefined" ? (observer = new MutationObserver((records) => {
+  on ? watched.add(e) : watched.delete(e), watched.size && !observer ? (observer = new MutationObserver((records) => {
     records.some((r) => r.removedNodes.length) && prune();
   }), observer.observe(document, { childList: !0, subtree: !0 })) : !watched.size && observer && (observer.disconnect(), observer = null);
 }
 function watchScreen(el, fn) {
-  typeof IntersectionObserver != "undefined" && (screen || (screen = new IntersectionObserver((entries) => {
+  screen || (screen = new IntersectionObserver((entries) => {
     for (let en of entries) {
       let cb = screenWatchers.get(en.target);
       cb && cb(en.isIntersecting);
     }
-  })), screenWatchers.set(el, fn), screen.observe(el));
+  })), screenWatchers.set(el, fn), screen.observe(el);
 }
 function unwatchScreen(el) {
   screen && screenWatchers.delete(el) && screen.unobserve(el);
@@ -753,10 +753,6 @@ function drain() {
 function exists(url) {
   let answer = answers.get(url);
   return answer || (answer = new Promise((resolve) => {
-    if (typeof fetch != "function") {
-      resolve(!0);
-      return;
-    }
     let origin = url;
     try {
       origin = new URL(url, location.href).origin;
@@ -767,12 +763,12 @@ function exists(url) {
         running--, resolve(!0);
         return;
       }
-      let ctrl = typeof AbortController == "function" ? new AbortController() : null, settled = !1, done = (found) => {
+      let ctrl = new AbortController(), settled = !1, done = (found) => {
         settled || (settled = !0, clearTimeout(timer2), running--, resolve(found), drain());
       }, timer2 = setTimeout(() => {
-        slow.add(origin), done(!0), ctrl && ctrl.abort();
+        slow.add(origin), done(!0), ctrl.abort();
       }, 5e3);
-      fetch(url, { method: "HEAD", signal: ctrl ? ctrl.signal : void 0 }).then(
+      fetch(url, { method: "HEAD", signal: ctrl.signal }).then(
         (res) => done(res.status !== 404 && res.status !== 410),
         () => done(!0)
       );
@@ -780,10 +776,6 @@ function exists(url) {
   }), answers.set(url, answer)), answer;
 }
 function whenNear(el, fn) {
-  if (typeof IntersectionObserver == "undefined") {
-    fn();
-    return;
-  }
   io || (io = new IntersectionObserver(
     (entries) => {
       for (let en of entries) {
@@ -814,34 +806,34 @@ function hideIfMissing(host, tracks, near) {
   });
 }
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/circle-exclamation-point.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/circle-exclamation-point.mjs
 var CircleExclamationPoint = [
   ["circle", { cx: "12", cy: "12", r: "10" }],
   ["line", { x1: "12", x2: "12", y1: "8", y2: "12" }],
   ["line", { x1: "12", x2: "12.01", y1: "16", y2: "16" }]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/download.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/download.mjs
 var Download = [
   ["path", { d: "M12 15V3" }],
   ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" }],
   ["path", { d: "m7 10 5 5 5-5" }]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/external-link.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/external-link.mjs
 var ExternalLink = [
   ["path", { d: "M15 3h6v6" }],
   ["path", { d: "M10 14 21 3" }],
   ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" }]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/pause.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/pause.mjs
 var Pause = [
   ["rect", { x: "14", y: "3", width: "5", height: "18", rx: "1" }],
   ["rect", { x: "5", y: "3", width: "5", height: "18", rx: "1" }]
 ];
 
-// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/play.mjs
+// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/play.mjs
 var Play = [
   [
     "path",
@@ -1278,8 +1270,8 @@ function drainWhenIdle() {
   };
   typeof requestIdleCallback == "function" ? requestIdleCallback(run, { timeout: 3e3 }) : setTimeout(run, 50);
 }
-function lazy() {
-  return io2 ? !0 : typeof IntersectionObserver == "undefined" ? !1 : (io2 = new IntersectionObserver(
+function observePending() {
+  io2 || (io2 = new IntersectionObserver(
     (entries) => {
       for (let en of entries) en.isIntersecting && take(en.target);
     },
@@ -1291,7 +1283,7 @@ function lazy() {
       host && pending.has(host) && take(host);
     },
     !0
-  ), !0);
+  ));
 }
 function mount(scope) {
   prune();
@@ -1306,8 +1298,8 @@ function mount(scope) {
         if (!cfg || !cfg.tracks.length) continue;
         cfg.mode === "player" && withPlayers(() => {
         });
-        let lazily = !cfg.autoPlay && lazy();
-        lazily && pending.set(host, cfg);
+        let lazily = !cfg.autoPlay;
+        lazily && (observePending(), pending.set(host, cfg));
         let watch = () => {
           io2 && pending.has(host) && io2.observe(host);
         };

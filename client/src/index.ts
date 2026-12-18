@@ -200,9 +200,9 @@ function drainWhenIdle(): void {
 	else setTimeout(run, 50);
 }
 
-function lazy(): boolean {
-	if (io) return true;
-	if (typeof IntersectionObserver === 'undefined') return false;
+/** Starts mounting pending hosts as they come near the viewport or get keyboard focus. */
+function observePending(): void {
+	if (io) return;
 	io = new IntersectionObserver(
 		(entries) => {
 			for (const en of entries) if (en.isIntersecting) take(en.target as HTMLElement);
@@ -219,7 +219,6 @@ function lazy(): boolean {
 		},
 		true,
 	);
-	return true;
 }
 
 export function mount(scope: ParentNode): void {
@@ -237,8 +236,11 @@ export function mount(scope: ParentNode): void {
 			if (!cfg || !cfg.tracks.length) continue;
 			// Start loading the player code now, so it is there when the host comes into view.
 			if (cfg.mode === 'player') withPlayers(() => undefined);
-			const lazily = !cfg.autoPlay && lazy();
-			if (lazily) pending.set(host, cfg);
+			const lazily = !cfg.autoPlay;
+			if (lazily) {
+				observePending();
+				pending.set(host, cfg);
+			}
 			// Observing many hosts costs time on every scroll, so a host has one observer at a time:
 			// a hidemissing button is watched by exists.ts until it comes near, then by io.
 			const watch = () => {

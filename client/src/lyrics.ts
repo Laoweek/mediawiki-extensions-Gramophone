@@ -111,7 +111,7 @@ function decode(buf: ArrayBuffer): string {
 export async function readCapped(res: Response, max: number): Promise<ArrayBuffer> {
 	const tooLarge = () => new Error('larger than ' + max + ' bytes');
 	if (Number(res.headers.get('Content-Length')) > max) throw tooLarge();
-	const reader = res.body && typeof res.body.getReader === 'function' ? res.body.getReader() : null;
+	const reader = res.body ? res.body.getReader() : null;
 	if (!reader) {
 		const buf = await res.arrayBuffer();
 		if (buf.byteLength > max) throw tooLarge();

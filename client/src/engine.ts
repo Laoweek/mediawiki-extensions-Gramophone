@@ -62,7 +62,7 @@ export function prune(): void {
 function watchDocument(e: Engine, on: boolean): void {
 	if (on) watched.add(e);
 	else watched.delete(e);
-	if (watched.size && !observer && typeof MutationObserver !== 'undefined') {
+	if (watched.size && !observer) {
 		observer = new MutationObserver((records) => {
 			if (records.some((r) => r.removedNodes.length)) prune();
 		});
@@ -75,7 +75,6 @@ function watchDocument(e: Engine, on: boolean): void {
 
 /** Calls fn whenever el comes on screen or leaves it, until unwatchScreen(el). */
 function watchScreen(el: Element, fn: (visible: boolean) => void): void {
-	if (typeof IntersectionObserver === 'undefined') return;
 	if (!screen) {
 		screen = new IntersectionObserver((entries) => {
 			for (const en of entries) {

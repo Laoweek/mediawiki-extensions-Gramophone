@@ -42,10 +42,6 @@ export function exists(url: string): Promise<boolean> {
 	let answer = answers.get(url);
 	if (!answer) {
 		answer = new Promise<boolean>((resolve) => {
-			if (typeof fetch !== 'function') {
-				resolve(true);
-				return;
-			}
 			let origin = url;
 			try {
 				origin = new URL(url, location.href).origin;
@@ -59,7 +55,7 @@ export function exists(url: string): Promise<boolean> {
 					resolve(true);
 					return;
 				}
-				const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+				const ctrl = new AbortController();
 				let settled = false;
 				const done = (found: boolean) => {
 					if (settled) return;
@@ -73,9 +69,9 @@ export function exists(url: string): Promise<boolean> {
 				const timer = setTimeout(() => {
 					slow.add(origin);
 					done(true);
-					if (ctrl) ctrl.abort();
+					ctrl.abort();
 				}, TIMEOUT);
-				fetch(url, { method: 'HEAD', signal: ctrl ? ctrl.signal : undefined }).then(
+				fetch(url, { method: 'HEAD', signal: ctrl.signal }).then(
 					(res) => done(res.status !== 404 && res.status !== 410),
 					() => done(true),
 				);
@@ -93,10 +89,6 @@ export function exists(url: string): Promise<boolean> {
  * (TabberNeue lays closed tabs out that way, and so are table columns scrolled out of view sideways).
  */
 function whenNear(el: Element, fn: () => void): void {
-	if (typeof IntersectionObserver === 'undefined') {
-		fn();
-		return;
-	}
 	if (!io) {
 		io = new IntersectionObserver(
 			(entries) => {
