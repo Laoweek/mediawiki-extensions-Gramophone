@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Runs the extension's PHP checks in a throwaway MediaWiki container (1.43 unless GRAMOPHONE_PHP_IMAGE says otherwise): parser tests (both
+# Runs the extension's PHP checks in a throwaway MediaWiki container (1.47 unless GRAMOPHONE_PHP_IMAGE says otherwise): parser tests (both
 # runners), PHPUnit, phpcs, extension.json validation and php -l. Prints a summary and removes
 # the container. Needs Docker (Colima). Takes a few minutes, mostly installing dev dependencies.
 set -euo pipefail
 
-IMAGE="${GRAMOPHONE_PHP_IMAGE:-mediawiki:1.43}"
+IMAGE="${GRAMOPHONE_PHP_IMAGE:-mediawiki:1.47}"
 NAME="gramophone-php-test-$$"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 EXT="Gramophone"
@@ -26,9 +26,7 @@ docker exec "$NAME" sh -ec '
 	curl -fsSL --retry 4 --retry-all-errors "https://getcomposer.org/download/$composer_version/composer.phar" -o /usr/local/bin/composer
 	echo "$composer_sha256  /usr/local/bin/composer" | sha256sum -c --quiet -
 	chmod +x /usr/local/bin/composer
-	# MediaWiki 1.46 replaced phpunit.xml.dist with phpunit.xml.template.
-	curl -fsSL --retry 4 --retry-all-errors "https://raw.githubusercontent.com/wikimedia/mediawiki/$version/phpunit.xml.dist" -o phpunit.xml.dist \
-		|| { rm -f phpunit.xml.dist; curl -fsSL --retry 4 --retry-all-errors "https://raw.githubusercontent.com/wikimedia/mediawiki/$version/phpunit.xml.template" -o phpunit.xml.template; }
+	curl -fsSL --retry 4 --retry-all-errors "https://raw.githubusercontent.com/wikimedia/mediawiki/$version/phpunit.xml.template" -o phpunit.xml.template
 	COMPOSER_ALLOW_SUPERUSER=1 composer update --no-interaction --no-progress --quiet
 	php maintenance/run.php install --dbtype sqlite --dbpath /var/www/data --server http://localhost \
 		--scriptpath "" --lang en --pass "gramophone-$(date +%s)-test" GramophoneTest Admin > /dev/null
@@ -43,11 +41,19 @@ run() {
 	if docker exec -w /var/www/html "$NAME" "$@"; then echo "-- $label: pass"; else echo "-- $label: FAIL"; status=1; fi
 }
 
+# The shell command for a PHPUnit run. PHPUnit exits 0 when a filter selects no tests, so a
+# run that executed none fails.
+phpunit_command() {
+	echo "COMPOSER_ALLOW_SUPERUSER=1 composer phpunit:entrypoint -- $* > /tmp/phpunit.log 2>&1; code=\$?; cat /tmp/phpunit.log;
+		! grep -q 'No tests executed' /tmp/phpunit.log && [ \$code = 0 ]"
+}
+
 run "php -l" sh -c "find extensions/$EXT/includes extensions/$EXT/tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null"
 run "extension.json" php maintenance/run.php validateRegistrationFile "extensions/$EXT/extension.json"
 run "parser tests" php tests/parser/parserTests.php --quiet --file="extensions/$EXT/tests/parser/gramophoneParserTests.txt"
-run "parser tests (PHPUnit)" sh -c "COMPOSER_ALLOW_SUPERUSER=1 composer phpunit:entrypoint -- --testsuite parsertests --filter gramophoneParserTests"
-run "PHPUnit" sh -c "COMPOSER_ALLOW_SUPERUSER=1 composer phpunit:entrypoint -- extensions/$EXT/tests/phpunit"
+# composer phpunit generates a test class for each extension parser test file, in the extensions suite.
+run "parser tests (PHPUnit)" sh -c "$(phpunit_command --testsuite extensions --filter gramophoneParserTests)"
+run "PHPUnit" sh -c "$(phpunit_command "extensions/$EXT/tests/phpunit")"
 run "phpcs" vendor/bin/phpcs -p -s --standard=vendor/mediawiki/mediawiki-codesniffer/MediaWiki --extensions=php "extensions/$EXT/includes" "extensions/$EXT/tests"
 
 [ "$status" = 0 ] && echo "all PHP checks passed" || echo "some PHP checks failed"

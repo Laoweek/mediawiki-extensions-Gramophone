@@ -53,9 +53,9 @@ Run what matches your change. Each must pass before a pull request is merged.
 | `client/` or `resources/` | `cd client && pnpm check && pnpm demo && pnpm visual` | ends `N/N checks passed` with both numbers equal |
 | anything | `cd dev && ./setup.sh && node check.mjs` | ends `all checks passed` |
 
-`scripts/php-test.sh` takes the MediaWiki image from `GRAMOPHONE_PHP_IMAGE`, for example
-`GRAMOPHONE_PHP_IMAGE=mediawiki:1.45 scripts/php-test.sh`. CI runs it for every supported release and also
-checks that building the bundle and the demo pages leaves the checkout unchanged.
+`scripts/php-test.sh` runs on the `mediawiki:1.47` image, or the one `GRAMOPHONE_PHP_IMAGE` names, for
+example `GRAMOPHONE_PHP_IMAGE=mediawiki:1.47.1 scripts/php-test.sh`. CI runs it and also checks that
+building the bundle and the demo pages leaves the checkout unchanged.
 
 The Security workflow runs on every pull request, on `main` and weekly. It fails on any known
 vulnerability in `client/pnpm-lock.yaml` or `dev/pnpm-lock.yaml` (OSV-Scanner), and on findings

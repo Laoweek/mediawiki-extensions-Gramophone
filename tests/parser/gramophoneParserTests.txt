@@ -55,6 +55,8 @@ gramophone: content that starts with { is a JSON playlist read like modernsoundm
 
 !! test
 playbutton: an inline button like sm2, with title and hidemissing
+!! config
+wgAllowExternalImages=true
 !! wikitext
 Listen <playbutton>Audio.oga|title=Captain's greeting</playbutton> <playbutton hidemissing="yes">https://example.com/a.mp3</playbutton>
 !! html/php
@@ -205,6 +207,8 @@ class and style attributes reach the host, sanitised as on a div, other attribut
 
 !! test
 Options as tag attributes and #tag arguments, with the same value rules, and the content option wins
+!! config
+wgAllowExternalImages=true
 !! wikitext
 <flashmp3 autostart="yes" loop=" yes " openplaylist="Yes">Audio.oga</flashmp3>
 {{#tag:sm2|https://example.com/a.mp3|hidemissing=yes|title=Greeting}} <sm2 hidemissing="yes">Audio.oga|hidemissing=no</sm2>
@@ -288,6 +292,8 @@ wgGramophoneLegacyColors=true
 
 !! test
 sm2: hidemissing=yes lets the client hide the button when the file is missing, other values do not
+!! config
+wgAllowExternalImages=true
 !! wikitext
 <sm2>https://example.com/a.mp3|hidemissing=yes</sm2> <sm2>Audio.oga|hidemissing=Yes</sm2>
 !! html/php
@@ -428,6 +434,8 @@ modernsoundmanager: external audio with external cover and link, missing lyrics 
 cat
 extlinks
 showmedia
+!! config
+wgAllowExternalImages=true
 !! wikitext
 <modernsoundmanager>{"playlist":[{"audioFileUrl":"https://example.com/a.mp3","coverImageUrl":"https://example.com/c.jpg","navigationUrl":"https://example.com/page","lrcFileUrl":"Missing.lrc","lrcFileOffset":-500}]}</modernsoundmanager>
 !! metadata
@@ -659,6 +667,7 @@ extlinks
 links
 showmedia
 !! config
+wgAllowExternalImages=true
 wgUploadPath="/images"
 !! wikitext
 <modernsoundmanager>{"playlist":[{"audioFileUrl":"//cdn.example/a.mp3","coverImageUrl":"//cdn.example/c.jpg","lrcFileUrl":"/images/a.lrc","navigationUrl":"//evil.example/phish"},{"audioFileUrl":"/images/b.mp3","navigationUrl":"/wiki/Main_Page"}]}</modernsoundmanager>
@@ -1078,6 +1087,7 @@ Editor URLs take the form core registers external links in: needless escapes dec
 !! options
 extlinks
 !! config
+wgAllowExternalImages=true
 wgUploadPath="/images"
 !! wikitext
 <flashmp3>http://sp%61m.example/x.mp3,https://example.com/a%2Fb%3Fc%23d%25e%26f.mp3?q=a%26b%3Dc%2B&x=%7E,https://example.com/a/./b/../c%2e%2Emp3,/images/x/../a/ab/A.mp3,https://example.com/[a] "b".mp3</flashmp3>

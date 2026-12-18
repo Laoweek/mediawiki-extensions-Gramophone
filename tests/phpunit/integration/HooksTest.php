@@ -76,7 +76,7 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( [ 'ext.gramophone.styles' ], $output->getModuleStyles() );
 		$this->assertSame( [ self::TRACKING ], $output->getCategoryNames() );
 		$this->assertSame( [], $output->getHeadItems(), 'No head items or inline scripts' );
-		$this->assertStringNotContainsString( '<script', $output->getRawText() );
+		$this->assertStringNotContainsString( '<script', $output->getContentHolderText() );
 	}
 
 	public static function provideNoFollow(): iterable {
@@ -89,7 +89,7 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 	 */
 	public function testExternalFallbackLinkNoFollow( array $config, ?string $expectedRel ): void {
 		$this->overrideConfigValues( $config );
-		$html = $this->parse( '<sm2>https://example.com/a.mp3,Gramophone missing.mp3</sm2>' )->getRawText();
+		$html = $this->parse( '<sm2>https://example.com/a.mp3,Gramophone missing.mp3</sm2>' )->getContentHolderText();
 		$this->assertSame( $expectedRel === null ? 0 : 1, substr_count( $html, 'rel="nofollow"' ) );
 		$this->assertSame(
 			[ $expectedRel !== null, false ],
@@ -108,7 +108,7 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 		$this->overrideConfigValues( $config );
 		$html = $this->parse( '<modernsoundmanager>{"playlist":[{"audioFileUrl":"Gramophone missing.mp3"},'
 			. '{"audioFileUrl":"/images/a.mp3","navigationUrl":"https://example.com/page"}]}</modernsoundmanager>'
-		)->getRawText();
+		)->getContentHolderText();
 		$this->assertSame(
 			[ false, $expectedRel !== null ],
 			array_map(
@@ -135,7 +135,7 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( [], $output->getModules() );
 		$this->assertSame( [], $output->getModuleStyles() );
 		$this->assertSame( [], $output->getCategoryNames() );
-		$this->assertSame( '', trim( $output->getRawText() ) );
+		$this->assertSame( '', trim( $output->getContentHolderText() ) );
 	}
 
 	public function testErrorIsTrackedWithoutModules(): void {
@@ -145,7 +145,7 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 		$this->assertStringContainsString(
 			'<strong class="error ext-gramophone-error">'
 				. 'Audio player error: The playlist is not a valid JSON object.</strong>',
-			$output->getRawText()
+			$output->getContentHolderText()
 		);
 	}
 
@@ -165,7 +165,7 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 				. '<modernsoundmanager>{"autoPlay":true,"playlist":[{"audioFileUrl":"https://other.example/a.mp3"}]}'
 				. '</modernsoundmanager>'
 				. '<sm2>https://img.example/a.mp3,https://other.example/a.mp3|hidemissing=yes</sm2>'
-		)->getRawText() );
+		)->getContentHolderText() );
 
 		$this->assertTrue( $data[0]['autoPlay'] ?? false );
 		$this->assertSame(
@@ -191,7 +191,7 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 			. '<ab>https://example.com/d.mp3</ab>'
 			. '<flashmp3>https://example.com/e.mp3</flashmp3>'
 		);
-		$html = $output->getRawText();
+		$html = $output->getContentHolderText();
 		$this->assertSame(
 			[ Hooks::MAX_TRACKS_PER_PAGE - 1, 1 ],
 			array_map( static fn ( array $data ): int => count( $data['tracks'] ), self::clientData( $html ) )
@@ -205,14 +205,14 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 			[ 'https://example.com/a.mp3', 'https://example.com/c.mp3' ], array_keys( $output->getExternalLinks() )
 		);
 
-		$this->assertCount( 1, self::clientData( $this->parse( '<sm2>https://example.com/a.mp3</sm2>' )->getRawText() ),
-			'The next parse starts with a new budget' );
+		$next = $this->parse( '<sm2>https://example.com/a.mp3</sm2>' )->getContentHolderText();
+		$this->assertCount( 1, self::clientData( $next ), 'The next parse starts with a new budget' );
 	}
 
 	public function testExactlyTheTrackLimitRenders(): void {
 		$html = $this->parse(
 			'<sm2>' . str_repeat( 'https://example.com/a.mp3,', Hooks::MAX_TRACKS_PER_PAGE ) . '</sm2>'
-		)->getRawText();
+		)->getContentHolderText();
 		$data = self::clientData( $html );
 		$this->assertCount( 1, $data );
 		$this->assertCount( Hooks::MAX_TRACKS_PER_PAGE, $data[0]['tracks'] );
@@ -224,7 +224,7 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 		$tag = '<sm2>' . str_repeat( 'https://example.com/a.mp3,', 3000 ) . '</sm2>';
 		$html = $this->getServiceContainer()->getParsoidParserFactory()->create()->parse(
 			"$tag\n\n$tag", Title::makeTitle( NS_MAIN, 'Gramophone test' ), ParserOptions::newFromAnon()
-		)->getRawText();
+		)->getContentHolderText();
 		$this->assertCount( 1, self::clientData( $html ) );
 		$this->assertStringContainsString( 'This page has too many audio tracks.', $html );
 	}
