@@ -15,7 +15,7 @@ use Wikimedia\CSS\Sanitizer\StylePropertySanitizer;
 class TemplateStylesHooks implements TemplateStylesPropertySanitizerHook {
 
 	/** Public colour properties, as listed in the README's Theming section */
-	private const COLORS = [
+	private const array COLORS = [
 		'--gramophone-background', '--gramophone-foreground', '--gramophone-muted',
 		'--gramophone-muted-foreground', '--gramophone-border', '--gramophone-accent',
 		'--gramophone-accent-foreground', '--gramophone-primary', '--gramophone-primary-foreground',
@@ -26,10 +26,10 @@ class TemplateStylesHooks implements TemplateStylesPropertySanitizerHook {
 	];
 
 	/** Public size properties */
-	private const LENGTHS = [ '--gramophone-cover-size', '--gramophone-row-height', '--gramophone-button-size' ];
+	private const array LENGTHS = [ '--gramophone-cover-size', '--gramophone-row-height', '--gramophone-button-size' ];
 
 	/** Public size properties that may also be a percentage */
-	private const LENGTH_PERCENTAGES = [ '--gramophone-radius', '--gramophone-max-width' ];
+	private const array LENGTH_PERCENTAGES = [ '--gramophone-radius', '--gramophone-max-width' ];
 
 	/**
 	 * @param StylePropertySanitizer &$propertySanitizer

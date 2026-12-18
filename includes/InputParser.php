@@ -16,7 +16,7 @@ use stdClass;
 class InputParser {
 
 	/** Legacy option name => colour slot */
-	private const LEGACY_COLORS = [
+	private const array LEGACY_COLORS = [
 		'bg' => 'background',
 		'text' => 'foreground',
 		'tracker' => 'track',
@@ -24,10 +24,10 @@ class InputParser {
 	];
 
 	/** Legacy options besides the colours. Others are ignored. */
-	private const LEGACY_OPTIONS = [ 'autostart', 'loop', 'openplaylist', 'hidemissing', 'title' ];
+	private const array LEGACY_OPTIONS = [ 'autostart', 'loop', 'openplaylist', 'hidemissing', 'title' ];
 
 	/** JSON property name => colour slot */
-	private const JSON_COLORS = [
+	private const array JSON_COLORS = [
 		'backgroundColor' => 'background',
 		'foregroundColor' => 'foreground',
 		'trackColor' => 'track',
@@ -35,7 +35,7 @@ class InputParser {
 	];
 
 	/** Lyrics offsets beyond this many milliseconds (about 11 days) are treated as invalid */
-	private const MAX_LYRICS_OFFSET = 1e9;
+	private const float MAX_LYRICS_OFFSET = 1e9;
 
 	/** @var callable `fn ( string $value ): string` */
 	private $readValue;

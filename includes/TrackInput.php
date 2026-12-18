@@ -8,7 +8,7 @@ namespace MediaWiki\Extension\Gramophone;
  * The reference fields (source, cover, lyrics, navigation) hold raw text:
  * an http(s) URL, a file name or a page title. TrackResolver turns them into URLs.
  */
-final class TrackInput {
+final readonly class TrackInput {
 
 	/**
 	 * @param string $source Audio URL or wiki file name
@@ -22,15 +22,15 @@ final class TrackInput {
 	 * @param string $navigation URL or page title the track links to
 	 */
 	public function __construct(
-		public readonly string $source,
-		public readonly string $title = '',
-		public readonly string $artist = '',
-		public readonly string $album = '',
-		public readonly bool $explicit = false,
-		public readonly string $cover = '',
-		public readonly string $lyrics = '',
-		public readonly int $lyricsOffset = 0,
-		public readonly string $navigation = ''
+		public string $source,
+		public string $title = '',
+		public string $artist = '',
+		public string $album = '',
+		public bool $explicit = false,
+		public string $cover = '',
+		public string $lyrics = '',
+		public int $lyricsOffset = 0,
+		public string $navigation = ''
 	) {
 	}
 }

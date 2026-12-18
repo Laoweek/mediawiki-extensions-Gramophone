@@ -5,12 +5,12 @@ namespace MediaWiki\Extension\Gramophone;
 /**
  * Player options and tracks parsed from one tag, before any wiki lookup.
  */
-final class PlayerInput {
+final readonly class PlayerInput {
 
 	/** Full player with controls and playlist */
-	public const MODE_PLAYER = 'player';
+	public const string MODE_PLAYER = 'player';
 	/** Compact inline play button */
-	public const MODE_BUTTON = 'button';
+	public const string MODE_BUTTON = 'button';
 
 	/**
 	 * @param string $mode One of the MODE_* constants
@@ -23,13 +23,13 @@ final class PlayerInput {
 	 * @param bool $hideMissing Whether the client hides the button when none of its files exist
 	 */
 	public function __construct(
-		public readonly string $mode,
-		public readonly bool $autoPlay,
-		public readonly bool $loop,
-		public readonly bool $playlistOpen,
-		public readonly array $colors,
-		public readonly array $tracks,
-		public readonly bool $hideMissing = false
+		public string $mode,
+		public bool $autoPlay,
+		public bool $loop,
+		public bool $playlistOpen,
+		public array $colors,
+		public array $tracks,
+		public bool $hideMissing = false
 	) {
 	}
 

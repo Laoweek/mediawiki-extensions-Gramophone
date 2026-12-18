@@ -27,10 +27,10 @@ use Wikimedia\StringUtils\StringUtils;
 class TrackResolver {
 
 	/** Width in pixels of the cover thumbnail */
-	private const COVER_WIDTH = 240;
+	private const int COVER_WIDTH = 240;
 
 	/** Script schemes, matched in addition to $wgUrlProtocols, that are never read as wiki names */
-	private const SCRIPT_SCHEMES = 'javascript:|data:|vbscript:|blob:';
+	private const string SCRIPT_SCHEMES = 'javascript:|data:|vbscript:|blob:';
 
 	/** @var string[]|null Regular expressions from MediaWiki:External image whitelist, read once */
 	private ?array $imageWhitelist = null;

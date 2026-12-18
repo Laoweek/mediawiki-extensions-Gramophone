@@ -33,10 +33,10 @@ use WeakMap;
 class Hooks implements ParserFirstCallInitHook {
 
 	/** Most tracks that the tags of one page may have together */
-	public const MAX_TRACKS_PER_PAGE = 5000;
+	public const int MAX_TRACKS_PER_PAGE = 5000;
 
 	/** Tag attributes passed on to the host element, sanitised as on a `div` */
-	private const HOST_ATTRIBUTES = [ 'class' => true, 'style' => true ];
+	private const array HOST_ATTRIBUTES = [ 'class' => true, 'style' => true ];
 
 	private PlayerRenderer $renderer;
 

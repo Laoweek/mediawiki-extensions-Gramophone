@@ -15,13 +15,13 @@ use MediaWiki\Html\Html;
 class PlayerRenderer {
 
 	/** Data format version shared with the client */
-	public const DATA_VERSION = 2;
+	public const int DATA_VERSION = 2;
 
-	private const JSON_FLAGS = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG
+	private const int JSON_FLAGS = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG
 		| JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR;
 
 	/** Track fields the client data always has. The others are left out at their defaults. */
-	private const REQUIRED_TRACK_FIELDS = [ 'src' => true, 'title' => true ];
+	private const array REQUIRED_TRACK_FIELDS = [ 'src' => true, 'title' => true ];
 
 	/**
 	 * @param PlayerInput $player
