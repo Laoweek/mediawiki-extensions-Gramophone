@@ -18,7 +18,8 @@
 			"class": "MediaWiki\\Extension\\Gramophone\\Hooks",
 			"services": [
 				"MainConfig",
-				"UrlUtils"
+				"UrlUtils",
+				"LinkBatchFactory"
 			]
 		},
 		"templatestyles": {

@@ -235,7 +235,8 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 		$linkCache = $services->getLinkCache();
 		$linkCache->clear();
 		$resolver = new TrackResolver(
-			$services->getParserFactory()->create(), $services->getMainConfig(), $services->getUrlUtils()
+			$services->getParserFactory()->create(), $services->getMainConfig(), $services->getUrlUtils(),
+			$services->getLinkBatchFactory()
 		);
 		$resolver->preloadLinks( [
 			new TrackInput( 'a.mp3', '', '', '', false, '', '', 0, 'Gramophone missing page' ),

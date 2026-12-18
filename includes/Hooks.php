@@ -5,6 +5,7 @@ namespace MediaWiki\Extension\Gramophone;
 use JsonException;
 use MediaWiki\Config\Config;
 use MediaWiki\Hook\ParserFirstCallInitHook;
+use MediaWiki\Page\LinkBatchFactory;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Parser\PPFrame;
 use MediaWiki\Parser\Sanitizer;
@@ -51,7 +52,8 @@ class Hooks implements ParserFirstCallInitHook {
 
 	public function __construct(
 		private readonly Config $config,
-		private readonly UrlUtils $urlUtils
+		private readonly UrlUtils $urlUtils,
+		private readonly LinkBatchFactory $linkBatchFactory
 	) {
 		$this->renderer = new PlayerRenderer();
 		$this->tracksUsed = new WeakMap();
@@ -258,7 +260,7 @@ class Hooks implements ParserFirstCallInitHook {
 
 	private function renderPlayer( Parser $parser, PlayerInput $player, array $tagAttributes ): string {
 		$parser->addTrackingCategory( 'gramophone-tracking-category' );
-		$resolver = new TrackResolver( $parser, $this->config, $this->urlUtils );
+		$resolver = new TrackResolver( $parser, $this->config, $this->urlUtils, $this->linkBatchFactory );
 		$resolver->preloadLinks( $player->tracks );
 		$tracks = array_map(
 			static fn ( TrackInput $track ): array => $resolver->resolve( $track, $player->hideMissing ),

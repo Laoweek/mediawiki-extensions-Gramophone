@@ -7,6 +7,7 @@ use MediaWiki\Config\Config;
 use MediaWiki\Linker\Linker;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Page\LinkBatchFactory;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Title\Title;
 use MediaWiki\Utils\UrlUtils;
@@ -37,7 +38,8 @@ class TrackResolver {
 	public function __construct(
 		private readonly Parser $parser,
 		private readonly Config $config,
-		private readonly UrlUtils $urlUtils
+		private readonly UrlUtils $urlUtils,
+		private readonly LinkBatchFactory $linkBatchFactory
 	) {
 	}
 
@@ -48,7 +50,7 @@ class TrackResolver {
 	 * @param TrackInput[] $tracks
 	 */
 	public function preloadLinks( array $tracks ): void {
-		$batch = MediaWikiServices::getInstance()->getLinkBatchFactory()->newLinkBatch()->setCaller( __METHOD__ );
+		$batch = $this->linkBatchFactory->newLinkBatch()->setCaller( __METHOD__ );
 		foreach ( $tracks as $track ) {
 			$title = $this->navigationTitle( $track->navigation );
 			if ( $title && !$title->isExternal() ) {
@@ -433,6 +435,8 @@ class TrackResolver {
 		if ( !$title ) {
 			return false;
 		}
+		// Looked up here rather than injected, because its aliases follow the content language,
+		// which the parser test runner's `language` option changes after the hook handler is built
 		[ $name, $subpage ] = MediaWikiServices::getInstance()->getSpecialPageFactory()
 			->resolveAlias( $title->getDBkey() );
 		return $name === 'Filepath' || ( $name === 'Redirect' && str_starts_with( $subpage ?? '', 'file/' ) );
