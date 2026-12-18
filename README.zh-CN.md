@@ -84,7 +84,7 @@ Gramophone 专为音乐和声音相关页面设计，例如专辑与歌曲条目
 | 浏览器无法播放的格式，例如 MIDI | 按上传的原文件播放，因此请将这类音频以 MP3 格式上传 | 由 ffmpeg 转换，MIDI 渲染为音频 |
 | 编辑 | 以文本形式编辑标签 | 通过 VisualEditor 的媒体对话框插入，与图片相同 |
 | 服务器配置 | 仅需 `wfLoadExtension` | Composer、`update.php`，以及 ffmpeg 和作业执行程序 |
-| MediaWiki 版本 | 同一版本适用于 1.43 及更新版本 | 每个 MediaWiki 版本对应一个分支 |
+| MediaWiki 版本 | 同一版本适用于 1.47 及更新版本 | 每个 MediaWiki 版本对应一个分支 |
 
 **可以同时使用两者。** 它们互不干扰：`[[File:Song.mp3]]` 显示 TimedMediaHandler 的播放器，
 `<gramophone>Song.mp3</gramophone>` 则使用 Gramophone 的播放器播放同一文件。
@@ -92,7 +92,7 @@ Gramophone 始终播放上传的原文件，不会使用 TimedMediaHandler 转�
 
 ## 安装
 
-需要 MediaWiki 1.43 或更新版本（已在 1.43、1.45 和 1.46 上测试）以及 PHP 8.1 或更新版本。
+需要 MediaWiki 1.47 或更新版本（已在 1.47 上测试）以及 PHP 8.3 或更新版本。
 
 1. 将扩展克隆到 `extensions/Gramophone`：
 

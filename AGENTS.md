@@ -1,6 +1,6 @@
 # Gramophone
 
-A MediaWiki 1.43+ extension that plays music on wiki pages. `<gramophone>` renders a player
+A MediaWiki 1.47+ extension that plays music on wiki pages. `<gramophone>` renders a player
 (a file list or a JSON playlist) and `<playbutton>` an inline button. It also renders the tags of
 Sm2Shim and FlashMP3 (`<flashmp3>`, `<sm2>`, `<modernsoundmanager>`) and AudioButton (`<ab>`), as
 a drop-in replacement.

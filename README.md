@@ -95,7 +95,7 @@ and voice lines, language pages with pronunciations.
 | Formats that a browser cannot play, such as MIDI | the file is played as uploaded, so upload an MP3 of such audio | converted by ffmpeg, MIDI rendered to audio |
 | Editing | the tags are edited as text | inserted with VisualEditor's media dialog, like images |
 | Server setup | `wfLoadExtension` only | Composer, `update.php`, and ffmpeg with a job runner |
-| MediaWiki versions | one version for 1.43 and later | a branch for each MediaWiki release |
+| MediaWiki versions | one version for 1.47 and later | a branch for each MediaWiki release |
 
 **You can run both.** They do not get in each other's way: `[[File:Song.mp3]]` shows
 TimedMediaHandler's player, and `<gramophone>Song.mp3</gramophone>` shows Gramophone's player
@@ -104,7 +104,7 @@ converted copies.
 
 ## Install
 
-You need MediaWiki 1.43 or later (tested on 1.43, 1.45 and 1.46) and PHP 8.1 or later.
+You need MediaWiki 1.47 or later (tested on 1.47) and PHP 8.3 or later.
 
 1. Clone the extension into `extensions/Gramophone`:
 

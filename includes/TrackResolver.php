@@ -2,8 +2,8 @@
 
 namespace MediaWiki\Extension\Gramophone;
 
-use File;
 use MediaWiki\Config\Config;
+use MediaWiki\FileRepo\File\File;
 use MediaWiki\Linker\Linker;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
@@ -11,7 +11,7 @@ use MediaWiki\Page\LinkBatchFactory;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Title\Title;
 use MediaWiki\Utils\UrlUtils;
-use StringUtils;
+use Wikimedia\StringUtils\StringUtils;
 
 /**
  * Resolves the raw references in a TrackInput (file names, page titles, URLs) into the
@@ -506,21 +506,14 @@ class TrackResolver {
 	/**
 	 * Whether core would give a link to an editor-supplied URL `rel="nofollow"`: a URL on
 	 * another site, with $wgNoFollowLinks on and neither $wgNoFollowNsExceptions nor
-	 * $wgNoFollowDomainExceptions applying. This mirrors Parser::getExternalLinkRel(), which
-	 * is internal to core.
+	 * $wgNoFollowDomainExceptions applying.
 	 *
 	 * @param string $url A sanitised URL
 	 * @return bool
 	 */
 	private function isNoFollow( string $url ): bool {
-		if ( EditorUrl::isSameSite( $url ) || !$this->config->get( MainConfigNames::NoFollowLinks ) ) {
-			return false;
-		}
-		$namespace = $this->parser->getTitle()->getNamespace();
-		$exceptNamespaces = $this->config->get( MainConfigNames::NoFollowNsExceptions );
-		$exceptDomains = $this->config->get( MainConfigNames::NoFollowDomainExceptions );
-		return !in_array( $namespace, $exceptNamespaces )
-			&& !$this->urlUtils->matchesDomainList( $url, $exceptDomains );
+		return !EditorUrl::isSameSite( $url )
+			&& $this->parser->getLinkRenderer()->getExternalLinkRel( $url, $this->parser->getPage() ) !== null;
 	}
 
 	/**
