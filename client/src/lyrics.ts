@@ -98,10 +98,10 @@ export function parseLrc(source: string): Lyrics {
 function decode(buf: ArrayBuffer): string {
 	try {
 		return new TextDecoder('utf-8', { fatal: true }).decode(buf);
-	} catch (e) {
+	} catch {
 		try {
 			return new TextDecoder('gb18030').decode(buf);
-		} catch (err) {
+		} catch {
 			return new TextDecoder().decode(buf);
 		}
 	}

@@ -40,7 +40,7 @@ export function t(key: string, ...params: Array<string | number>): string {
 			const msg = mw.message(key, ...args);
 			if (msg.exists()) return msg.text();
 		}
-	} catch (e) {
+	} catch {
 		// Fall through to the built-in text.
 	}
 	const raw = FALLBACK[key] || key;

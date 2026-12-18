@@ -48,7 +48,7 @@ const ACTIONS: MediaSessionAction[] = ['play', 'pause', 'stop', 'seekbackward', 
 function setAction(ms: MediaSession, action: MediaSessionAction, fn: MediaSessionActionHandler | null): void {
 	try {
 		ms.setActionHandler(action, fn);
-	} catch (e) {
+	} catch {
 		// Action unsupported by this browser.
 	}
 }
@@ -106,7 +106,7 @@ function claim(owner: Engine): void {
 		document.querySelectorAll('audio').forEach((a) => {
 			if (!a.paused && !a.muted) a.pause();
 		});
-	} catch (e) {
+	} catch {
 		// Ignore media we are not allowed to control.
 	}
 	if (!foreignListener) {
@@ -289,7 +289,7 @@ export class Engine {
 			if (this.pendingSeek) {
 				try {
 					a.currentTime = this.pendingSeek;
-				} catch (e) {
+				} catch {
 					// Not seekable yet.
 				}
 				this.pendingSeek = 0;
@@ -454,7 +454,7 @@ export class Engine {
 		if (a && d) {
 			try {
 				a.currentTime = clamp(sec, 0, d);
-			} catch (e) {
+			} catch {
 				// Not seekable.
 			}
 		} else {
@@ -537,7 +537,7 @@ export class Engine {
 				try {
 					ms.metadata = null;
 					ms.playbackState = 'none';
-				} catch (e) {
+				} catch {
 					// Ignore.
 				}
 				// The handlers hold this engine: media keys must not reach it any more.
@@ -559,7 +559,7 @@ export class Engine {
 				album: tr.album,
 				artwork: tr.cover ? [{ src: tr.cover }] : [],
 			});
-		} catch (e) {
+		} catch {
 			// MediaMetadata unsupported.
 		}
 		// Media keys act only while this engine owns the session and its host is on the page.
@@ -598,7 +598,7 @@ export class Engine {
 			if (d && ms.setPositionState) {
 				ms.setPositionState({ duration: d, playbackRate: a.playbackRate || 1, position: clamp(a.currentTime, 0, d) });
 			}
-		} catch (e) {
+		} catch {
 			// Ignore invalid position states.
 		}
 	}

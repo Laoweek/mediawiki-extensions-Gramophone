@@ -1,5 +1,5 @@
-// Verifies the built modules: each must parse as ES2017 (the syntax level
-// MediaWiki 1.43's ResourceLoader minifier supports) inside ResourceLoader's
+// Verifies the built modules: each must parse as ES2019 (the syntax level
+// MediaWiki 1.47's ResourceLoader accepts) inside ResourceLoader's
 // packageFiles wrapper, ext.gramophone.player may take shared code only from ext.gramophone,
 // and sizes are reported.
 import { readFile } from 'node:fs/promises';
@@ -23,9 +23,9 @@ for (const [name, file, deps] of [
 	const code = await readFile(full, 'utf8');
 	try {
 		// ResourceLoader runs a package file as function ( require, module, exports ) { ... }.
-		acorn.parse(`(function (require, module, exports) {\n${code}\n})`, { ecmaVersion: 2017, sourceType: 'script' });
+		acorn.parse(`(function (require, module, exports) {\n${code}\n})`, { ecmaVersion: 2019, sourceType: 'script' });
 	} catch (e) {
-		console.error(`FAIL: ${rel} is not valid ES2017: ${e.message}`);
+		console.error(`FAIL: ${rel} is not valid ES2019: ${e.message}`);
 		failed = true;
 		continue;
 	}
@@ -38,8 +38,8 @@ for (const [name, file, deps] of [
 		console.error(`FAIL: ${rel} requires ${JSON.stringify(required)}, expected ${JSON.stringify(deps)}`);
 		failed = true;
 	}
-	const min = (await esbuild.transform(code, { minify: true, target: 'es2017', legalComments: 'none' })).code;
+	const min = (await esbuild.transform(code, { minify: true, target: 'es2019', legalComments: 'none' })).code;
 	console.log(`${name} (${file}): shipped ${kb(code.length)} (gzip ${kb(gzipSync(code).length)}), minified ${kb(min.length)} (gzip ${kb(gzipSync(min).length)})`);
 }
 if (failed) process.exit(1);
-console.log('OK: both modules parse as ES2017, ASCII only, ext.gramophone.player requires only ext.gramophone');
+console.log('OK: both modules parse as ES2019, ASCII only, ext.gramophone.player requires only ext.gramophone');

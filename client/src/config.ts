@@ -58,7 +58,7 @@ export function safeUrl(v: unknown): string {
 	try {
 		const u = new URL(s, location.href);
 		return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
-	} catch (e) {
+	} catch {
 		return '';
 	}
 }
@@ -67,7 +67,7 @@ function fileName(src: string): string {
 	try {
 		const path = new URL(src, location.href).pathname;
 		return decodeURIComponent(path.slice(path.lastIndexOf('/') + 1));
-	} catch (e) {
+	} catch {
 		return '';
 	}
 }
@@ -96,7 +96,7 @@ export function parseConfig(host: Element): Config | null {
 	let data: unknown;
 	try {
 		data = JSON.parse(host.getAttribute('data-mw-gramophone') || '');
-	} catch (e) {
+	} catch {
 		return null;
 	}
 	if (!isObj(data)) return null;

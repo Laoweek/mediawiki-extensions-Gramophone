@@ -11,7 +11,7 @@ a drop-in replacement.
 - `README.md` is the overview for wiki admins and editors. `docs/reference.md` (tags),
   `docs/configuration.md` (settings, privacy), `docs/theming.md` (styling API) and
   `docs/migrating.md` (old tags) hold the details.
-- `client/` is the player UI (TypeScript, Shadow DOM, ES2017 output).
+- `client/` is the player UI (TypeScript, Shadow DOM, ES2019 output).
 - `dev/` is a local MediaWiki 1.43 test wiki at http://localhost:8143 (`dev/README.md`).
 - `scripts/php-test.sh` runs the PHP checks in a throwaway container.
 - `docs/contract.md` describes how the PHP side and the player talk.

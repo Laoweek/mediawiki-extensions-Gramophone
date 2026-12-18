@@ -719,7 +719,7 @@ class Player {
 		const target = el ? el.offsetTop - panel.clientHeight / 2 + el.offsetHeight / 2 : 0;
 		try {
 			panel.scrollTo({ top: target, behavior: jump || reducedMotion() ? 'auto' : 'smooth' });
-		} catch (e) {
+		} catch {
 			panel.scrollTop = target;
 		}
 	}

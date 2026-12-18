@@ -20,7 +20,7 @@ function load(): void {
 		const data = JSON.parse(localStorage.getItem(KEY) || 'null');
 		if (data && typeof data.v === 'number') volume = clamp(data.v, 0, 1);
 		if (data && data.m === true) muted = true;
-	} catch (e) {
+	} catch {
 		// Keep defaults.
 	}
 }
@@ -43,7 +43,7 @@ export function setVolume(v: number, mute?: boolean): void {
 	saveTimer = window.setTimeout(() => {
 		try {
 			localStorage.setItem(KEY, JSON.stringify({ v: volume, m: muted }));
-		} catch (e) {
+		} catch {
 			// Not persisted, still applied for this page view.
 		}
 	}, 300);
@@ -75,7 +75,7 @@ export function volumeSettable(): boolean {
 			const a = document.createElement('audio');
 			a.volume = 0.5;
 			canSet = a.volume === 0.5;
-		} catch (e) {
+		} catch {
 			canSet = false;
 		}
 	}

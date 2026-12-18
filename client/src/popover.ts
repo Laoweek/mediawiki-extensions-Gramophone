@@ -52,7 +52,7 @@ export class Popover {
 		if (NATIVE) {
 			try {
 				this.el.showPopover();
-			} catch (e) {
+			} catch {
 				// Already open or disconnected.
 			}
 		} else {
@@ -66,7 +66,7 @@ export class Popover {
 		if (NATIVE) {
 			try {
 				this.el.hidePopover();
-			} catch (e) {
+			} catch {
 				// Already closed.
 			}
 		} else {

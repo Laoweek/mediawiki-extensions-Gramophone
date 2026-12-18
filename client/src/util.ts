@@ -47,7 +47,7 @@ export function ringOffset(c: number, p: number): string {
 export function reducedMotion(): boolean {
 	try {
 		return matchMedia('(prefers-reduced-motion: reduce)').matches;
-	} catch (e) {
+	} catch {
 		return false;
 	}
 }
@@ -82,7 +82,7 @@ export function setLink(a: HTMLAnchorElement, href: string, nofollow: boolean): 
 	let offsite = false;
 	try {
 		offsite = new URL(href, location.href).origin !== location.origin;
-	} catch (e) {
+	} catch {
 		// safeUrl() only lets valid URLs through.
 	}
 	a.rel = nofollow && offsite ? 'noopener nofollow' : 'noopener';
@@ -93,7 +93,7 @@ export function report(err: unknown): void {
 		const mw = window.mw;
 		if (mw && mw.log && mw.log.error) mw.log.error(err);
 		else console.error(err);
-	} catch (e) {
+	} catch {
 		// Logging must never throw.
 	}
 }

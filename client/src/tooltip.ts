@@ -52,7 +52,7 @@ function show(el: Element): void {
 			// Re-showing moves the bubble above popovers opened in the meantime.
 			if (b.matches(':popover-open')) b.hidePopover();
 			b.showPopover();
-		} catch (e) {
+		} catch {
 			// Fall back to fixed positioning only.
 		}
 	}
@@ -103,7 +103,7 @@ const LISTENERS: Record<string, (e: Event) => void> = {
 		const el = tipOf(e);
 		try {
 			if (el && el.matches(':focus-visible')) schedule(el, 150);
-		} catch (err) {
+		} catch {
 			// :focus-visible unsupported.
 		}
 	},

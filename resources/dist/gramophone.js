@@ -148,7 +148,7 @@ function t(key, ...params) {
       let msg = mw.message(key, ...args);
       if (msg.exists()) return msg.text();
     }
-  } catch (e) {
+  } catch {
   }
   return (FALLBACK[key] || key).replace(/\$(\d)/g, (m, n) => args[n - 1] !== void 0 ? args[n - 1] : m);
 }
@@ -161,7 +161,7 @@ function safeUrl(v) {
   try {
     let u = new URL(s, location.href);
     return u.protocol === "https:" || u.protocol === "http:" ? u.href : "";
-  } catch (e) {
+  } catch {
     return "";
   }
 }
@@ -169,7 +169,7 @@ function fileName(src) {
   try {
     let path = new URL(src, location.href).pathname;
     return decodeURIComponent(path.slice(path.lastIndexOf("/") + 1));
-  } catch (e) {
+  } catch {
     return "";
   }
 }
@@ -195,7 +195,7 @@ function parseConfig(host) {
   let data;
   try {
     data = JSON.parse(host.getAttribute("data-mw-gramophone") || "");
-  } catch (e) {
+  } catch {
     return null;
   }
   if (!isObj(data)) return null;
@@ -319,7 +319,7 @@ function ringOffset(c, p) {
 function reducedMotion() {
   try {
     return matchMedia("(prefers-reduced-motion: reduce)").matches;
-  } catch (e) {
+  } catch {
     return !1;
   }
 }
@@ -341,7 +341,7 @@ function setLink(a, href, nofollow) {
   let offsite = !1;
   try {
     offsite = new URL(href, location.href).origin !== location.origin;
-  } catch (e) {
+  } catch {
   }
   a.rel = nofollow && offsite ? "noopener nofollow" : "noopener";
 }
@@ -349,7 +349,7 @@ function report(err) {
   try {
     let mw = window.mw;
     mw && mw.log && mw.log.error ? mw.log.error(err) : console.error(err);
-  } catch (e) {
+  } catch {
   }
 }
 
@@ -361,7 +361,7 @@ function load() {
     try {
       let data = JSON.parse(localStorage.getItem(KEY) || "null");
       data && typeof data.v == "number" && (volume = clamp(data.v, 0, 1)), data && data.m === !0 && (muted = !0);
-    } catch (e) {
+    } catch {
     }
   }
 }
@@ -375,7 +375,7 @@ function setVolume(v, mute) {
   load(), volume = clamp(Math.round(v * 100) / 100, 0, 1), muted = mute === void 0 ? muted : mute, clearTimeout(saveTimer), saveTimer = window.setTimeout(() => {
     try {
       localStorage.setItem(KEY, JSON.stringify({ v: volume, m: muted }));
-    } catch (e) {
+    } catch {
     }
   }, 300), subscribers.forEach((fn) => fn());
 }
@@ -395,7 +395,7 @@ function volumeSettable() {
     try {
       let a = document.createElement("audio");
       a.volume = 0.5, canSet = a.volume === 0.5;
-    } catch (e) {
+    } catch {
       canSet = !1;
     }
   return canSet;
@@ -409,7 +409,7 @@ var engines = /* @__PURE__ */ new Set(), watched = /* @__PURE__ */ new Set(), se
 function setAction(ms, action, fn) {
   try {
     ms.setActionHandler(action, fn);
-  } catch (e) {
+  } catch {
   }
 }
 function prune() {
@@ -444,7 +444,7 @@ function claim(owner) {
     document.querySelectorAll("audio").forEach((a) => {
       !a.paused && !a.muted && a.pause();
     });
-  } catch (e) {
+  } catch {
   }
   foreignListener || (foreignListener = !0, document.addEventListener(
     "play",
@@ -560,7 +560,7 @@ var Engine = class {
       if (this.pendingSeek) {
         try {
           a.currentTime = this.pendingSeek;
-        } catch (e) {
+        } catch {
         }
         this.pendingSeek = 0;
       }
@@ -652,7 +652,7 @@ var Engine = class {
     if (a && d)
       try {
         a.currentTime = clamp(sec, 0, d);
-      } catch (e) {
+      } catch {
       }
     else
       this.pendingSeek = Math.max(0, sec);
@@ -698,7 +698,7 @@ var Engine = class {
       if (ms) {
         try {
           ms.metadata = null, ms.playbackState = "none";
-        } catch (e) {
+        } catch {
         }
         for (let action of ACTIONS) setAction(ms, action, null);
       }
@@ -717,7 +717,7 @@ var Engine = class {
         album: tr.album,
         artwork: tr.cover ? [{ src: tr.cover }] : []
       });
-    } catch (e) {
+    } catch {
     }
     let set = (action, fn) => setAction(
       ms,
@@ -739,7 +739,7 @@ var Engine = class {
         ms.playbackState = a.paused ? "paused" : "playing";
         let d = this.duration;
         d && ms.setPositionState && ms.setPositionState({ duration: d, playbackRate: a.playbackRate || 1, position: clamp(a.currentTime, 0, d) });
-      } catch (e) {
+      } catch {
       }
   }
 };
@@ -760,7 +760,7 @@ function exists(url) {
     let origin = url;
     try {
       origin = new URL(url, location.href).origin;
-    } catch (e) {
+    } catch {
     }
     queue.push(() => {
       if (slow.has(origin)) {
@@ -814,34 +814,34 @@ function hideIfMissing(host, tracks, near) {
   });
 }
 
-// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/circle-exclamation-point.mjs
+// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/circle-exclamation-point.mjs
 var CircleExclamationPoint = [
   ["circle", { cx: "12", cy: "12", r: "10" }],
   ["line", { x1: "12", x2: "12", y1: "8", y2: "12" }],
   ["line", { x1: "12", x2: "12.01", y1: "16", y2: "16" }]
 ];
 
-// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/download.mjs
+// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/download.mjs
 var Download = [
   ["path", { d: "M12 15V3" }],
   ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" }],
   ["path", { d: "m7 10 5 5 5-5" }]
 ];
 
-// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/external-link.mjs
+// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/external-link.mjs
 var ExternalLink = [
   ["path", { d: "M15 3h6v6" }],
   ["path", { d: "M10 14 21 3" }],
   ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" }]
 ];
 
-// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/pause.mjs
+// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/pause.mjs
 var Pause = [
   ["rect", { x: "14", y: "3", width: "5", height: "18", rx: "1" }],
   ["rect", { x: "5", y: "3", width: "5", height: "18", rx: "1" }]
 ];
 
-// node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/play.mjs
+// ../../../../../../../../../Users/simon/Personal/mediawiki-extensions-Gramophone/client/node_modules/.pnpm/lucide@1.87.0/node_modules/lucide/dist/esm/icons/play.mjs
 var Play = [
   [
     "path",
@@ -895,7 +895,7 @@ function adopt(root, kind) {
     try {
       root.adoptedStyleSheets = names.map(sheet);
       return;
-    } catch (e) {
+    } catch {
     }
   let style = document.createElement("style");
   style.textContent = names.map((n) => TEXT[n]).join(`
@@ -922,7 +922,7 @@ function show(el) {
   if (b.textContent = text, NATIVE)
     try {
       b.matches(":popover-open") && b.hidePopover(), b.showPopover();
-    } catch (e) {
+    } catch {
     }
   place(el, b), b.classList.add("show"), addEventListener("scroll", hide, { capture: !0, passive: !0, once: !0 });
 }
@@ -954,7 +954,7 @@ var tipOf = (e) => {
     let el = tipOf(e);
     try {
       el && el.matches(":focus-visible") && schedule(el, 150);
-    } catch (err) {
+    } catch {
     }
   },
   focusout: hide,
@@ -1064,7 +1064,7 @@ function show2(hit, x, y, above) {
   if (NATIVE2)
     try {
       pop.showPopover();
-    } catch (e) {
+    } catch {
     }
   else pop.hidden = !1;
   place2(pop, x, y, above);
@@ -1077,7 +1077,7 @@ function close(refocus) {
   if (shown = null, removeEventListener("scroll", follow, !0), removeEventListener("resize", dismiss), removeEventListener("blur", dismiss), NATIVE2)
     try {
       pop.hidePopover();
-    } catch (e) {
+    } catch {
     }
   else pop.hidden = !0;
   refocus && restore && restore.isConnected && restore.focus({ preventScroll: !0 });

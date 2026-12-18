@@ -195,7 +195,7 @@ function show(hit: Hit, x: number, y: number, above: boolean): boolean {
 	if (NATIVE) {
 		try {
 			pop.showPopover();
-		} catch (e) {
+		} catch {
 			// Disconnected.
 		}
 	} else pop.hidden = false;
@@ -219,7 +219,7 @@ function close(refocus: boolean): void {
 	if (NATIVE) {
 		try {
 			pop.hidePopover();
-		} catch (e) {
+		} catch {
 			// Already closed.
 		}
 	} else pop.hidden = true;

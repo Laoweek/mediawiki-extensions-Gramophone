@@ -127,7 +127,7 @@ export class Slider {
 		this.el.focus({ preventScroll: true });
 		try {
 			this.el.setPointerCapture(e.pointerId);
-		} catch (err) {
+		} catch {
 			// Capture is a nicety, dragging still works inside the element.
 		}
 		this.dragging = true;

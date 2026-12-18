@@ -32,7 +32,7 @@ export function adopt(root: ShadowRoot, kind: SheetKind): void {
 		try {
 			root.adoptedStyleSheets = names.map(sheet);
 			return;
-		} catch (e) {
+		} catch {
 			// Constructable stylesheets are not supported, use <style>.
 		}
 	}

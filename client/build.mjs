@@ -1,4 +1,4 @@
-// Builds the two ResourceLoader modules, ES2017 CommonJS files that
+// Builds the two ResourceLoader modules, ES2019 CommonJS files that
 // ResourceLoader runs as packageFiles (it passes require, module and exports):
 //
 //   ../resources/dist/gramophone.js         ext.gramophone: src/index.ts, everything a page of <sm2> buttons needs
@@ -7,8 +7,8 @@
 // ext.gramophone exports the shared modules listed in src/index.ts (`export * from`), and
 // ext.gramophone.player gets them with require('ext.gramophone') instead of a second copy.
 //
-// ES2017 is the newest syntax that MediaWiki 1.43's JavaScriptMinifier
-// (wikimedia/minify 2.9.0) is documented to handle.
+// ES2019 is the syntax MediaWiki 1.47 requires of browsers that get JavaScript
+// (startup.js isCompatible()) and accepts in modules ($wgResourceLoaderValidateJS).
 import * as esbuild from 'esbuild';
 import { mkdir, readFile, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -88,7 +88,7 @@ async function build(name, entry, outfile, plugins = []) {
 		bundle: true,
 		format: 'cjs',
 		platform: 'browser',
-		target: 'es2017',
+		target: 'es2019',
 		charset: 'ascii',
 		legalComments: 'none',
 		banner: { js: banner(name) },

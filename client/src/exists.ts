@@ -49,7 +49,7 @@ export function exists(url: string): Promise<boolean> {
 			let origin = url;
 			try {
 				origin = new URL(url, location.href).origin;
-			} catch (e) {
+			} catch {
 				// Keep the URL as its own key.
 			}
 			queue.push(() => {
