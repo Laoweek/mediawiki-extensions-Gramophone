@@ -43,17 +43,18 @@ async function step(name, fn) {
 }
 
 // Playwright browser channel: Google Chrome by default, `msedge` also works. Playwright's bundled
-// Chromium (`chromium`) cannot play the AAC previews.
+// Chromium (`chromium`) cannot play the AAC previews. --mute-audio keeps the speakers quiet, and
+// media still plays.
 const CHANNEL = process.env.GRAMOPHONE_BROWSER_CHANNEL || 'chrome';
 const browser = await chromium.launch({
 	channel: CHANNEL,
 	headless: true,
-	args: ['--autoplay-policy=no-user-gesture-required'],
+	args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'],
 });
 
 async function open(url, { width = 1280, height = 900, scheme = 'light', reducedMotion = 'no-preference', autoplay = true, init = null, onConsole = null, touch = false } = {}) {
 	// Without autoplay, the policy is explicit: headless Chrome lets a late play() through otherwise.
-	const b = autoplay ? browser : await chromium.launch({ channel: CHANNEL, headless: true, args: ['--autoplay-policy=user-gesture-required'] });
+	const b = autoplay ? browser : await chromium.launch({ channel: CHANNEL, headless: true, args: ['--autoplay-policy=user-gesture-required', '--mute-audio'] });
 	const ctx = await b.newContext({ viewport: { width, height }, deviceScaleFactor: 2, locale: 'en-US', colorScheme: scheme, reducedMotion, hasTouch: touch, isMobile: touch });
 	if (init) await ctx.addInitScript(init);
 	const page = await ctx.newPage();

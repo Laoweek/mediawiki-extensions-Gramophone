@@ -536,7 +536,8 @@ try {
 	check( 'wiki', 'the API answers', false, `${ BASE }: ${ e.message }. Is the wiki up (./setup.sh)?` );
 }
 if ( loaded ) {
-	const browser = await chromium.launch( { channel: CHANNEL, headless: !args.headed } );
+	// --mute-audio keeps the speakers quiet, and media still plays.
+	const browser = await chromium.launch( { channel: CHANNEL, headless: !args.headed, args: [ '--mute-audio' ] } );
 	for ( const title of pageNames ) {
 		for ( const scenario of scenarioNames ) {
 			await runPage( browser, title, scenario, msg.play );
