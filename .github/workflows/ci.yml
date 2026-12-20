@@ -76,6 +76,9 @@ jobs:
       - name: Latest Google Chrome, Firefox and WebKit
         run: |
           node node_modules/playwright-core/cli.js install --with-deps firefox webkit
+          # Firefox fails to play media without an audio output: give it a PulseAudio null sink.
+          sudo apt-get install -y -qq --no-install-recommends pulseaudio > /dev/null
+          pulseaudio -D --exit-idle-time=-1
           pnpm compat --rl
       - name: "Baseline 2021: Chromium 96, Firefox 95 and WebKit 15"
         run: pnpm compat:2021 --rl
