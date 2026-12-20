@@ -1,7 +1,6 @@
 /*
- * Narrow layout (mobile, table cells, infoboxes). styles.ts applies it in a
- * container query on the host, and with a viewport media query in browsers
- * without container queries.
+ * Narrow layout (mobile, table cells, infoboxes). players.ts applies it in a
+ * container query on the host (widths.ts where the browser has none).
  */
 .bar {
 	grid-template-columns: 3.5rem minmax(0, 1fr);

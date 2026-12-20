@@ -274,4 +274,6 @@ with a note to the user and `docs/theming.md` updated in the same change.
   want to style gets a part name, and its row in the tables of `docs/theming.md`.
 - The host attributes the client sets: `data-gramophone-state` (`playState()` in
   `client/src/engine.ts`, set by `mountButton()` before a button's first press) and
-  `data-gramophone-layout` (`client/src/index.ts`).
+  `data-gramophone-layout` (`client/src/index.ts`). `data-gramophone-under` (`client/src/widths.ts`)
+  is internal: only browsers without container queries get it, and it stays out of
+  `docs/theming.md`.

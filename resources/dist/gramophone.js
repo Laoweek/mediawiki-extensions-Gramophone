@@ -67,6 +67,7 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: !0 
 // src/index.ts
 var index_exports = {};
 __export(index_exports, {
+  BREAKPOINTS: () => BREAKPOINTS,
   CircleAlert: () => CircleExclamationPoint,
   Download: () => Download,
   Engine: () => Engine,
@@ -107,7 +108,9 @@ __export(index_exports, {
   setVolume: () => setVolume,
   svg: () => svg,
   t: () => t,
-  volumeSettable: () => volumeSettable
+  underRules: () => underRules,
+  volumeSettable: () => volumeSettable,
+  watchWidth: () => watchWidth
 });
 module.exports = __toCommonJS(index_exports);
 
@@ -1163,6 +1166,44 @@ function mountButton(host, root, cfg) {
   }), bindMenu(btn, () => tracks[engine ? engine.index : first()]), render(), onMissing(host, render), btn;
 }
 
+// src/widths.ts
+var ATTR = "data-gramophone-under", BREAKPOINTS = [34.99, 19.99, 17.99, 16.49, 13.99, 11.99, 11.49, 8.49, 5.49], supported = typeof CSS != "undefined" && CSS.supports("container-type", "inline-size"), observer2 = null;
+function update(entries) {
+  let widths = entries.map((entry) => [entry.target, entry.contentRect.width]);
+  requestAnimationFrame(() => {
+    let rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    for (let [host, width] of widths) {
+      if (!host.isConnected) {
+        observer2.unobserve(host);
+        continue;
+      }
+      let under = BREAKPOINTS.filter((max) => width / rem <= max).join(" ");
+      host.getAttribute(ATTR) !== under && host.setAttribute(ATTR, under);
+    }
+  });
+}
+function watchWidth(host) {
+  supported || (observer2 || (observer2 = new ResizeObserver(update)), observer2.observe(host));
+}
+function closingBrace(css, open) {
+  let depth = 0;
+  for (let i = open; i < css.length; i++)
+    if (css[i] === "{") depth++;
+    else if (css[i] === "}" && --depth === 0) return i;
+  throw new Error("Unbalanced braces in a style sheet");
+}
+function underRules(css, host = "") {
+  if (supported) return css;
+  let out = "", i = 0;
+  for (; i < css.length; ) {
+    let open = css.indexOf("{", i);
+    if (open < 0) return out + css.slice(i);
+    let close2 = closingBrace(css, open), head = css.slice(i, open).trim(), body = css.slice(open + 1, close2), query = /^@container \(max-width: ?([\d.]+)rem\)$/.exec(head);
+    query ? out += underRules(body, `:host([${ATTR}~="${query[1]}"]) `) : head[0] === "@" ? out += head + "{" + underRules(body, host) + "}" : out += (host ? head.split(",").map((selector) => host + selector).join(",") : head) + "{" + body + "}", i = close2 + 1;
+  }
+  return out;
+}
+
 // src/index.ts
 var SELECTOR = ".ext-gramophone[data-mw-gramophone]", seen = /* @__PURE__ */ new WeakSet(), pending = /* @__PURE__ */ new Map(), io2 = null, idleQueued = !1, PLAYERS = "ext.gramophone.player", players = null, playersLoading = null, playersFailed = !1;
 function withPlayers(fn, host) {
@@ -1296,8 +1337,8 @@ function mount(scope) {
       try {
         let cfg = parseConfig(host);
         if (!cfg || !cfg.tracks.length) continue;
-        cfg.mode === "player" && withPlayers(() => {
-        });
+        cfg.mode === "player" && (withPlayers(() => {
+        }), watchWidth(host));
         let lazily = !cfg.autoPlay;
         lazily && (observePending(), pending.set(host, cfg));
         let watch = () => {

@@ -168,12 +168,14 @@ html.skin-theme-clientpref-black .ext-gramophone-tooltip {
 	text-align: start;
 }
 
+/* The bar of the hydrated player is --gramophone-bar high, the list items
+   are positioned or hidden, so the top padding is the bar. */
 :root:not(.client-nojs) .ext-gramophone-player > .ext-gramophone-fallback {
+	--gramophone-bar: calc(max(6rem, var(--gramophone-cover-size)) + 1.5rem);
 	position: relative;
 	box-sizing: border-box;
-	height: calc(max(6rem, var(--gramophone-cover-size)) + 1.5rem + 2px);
 	margin: 0;
-	padding: 0;
+	padding: var(--gramophone-bar) 0 0;
 	overflow: hidden;
 	border: 1px solid var(--gramophone-border);
 	border-radius: var(--gramophone-radius);
@@ -236,7 +238,7 @@ html.skin-theme-clientpref-black .ext-gramophone-tooltip {
 
 @container gramophone (max-width: 34.99rem) {
 	:root:not(.client-nojs) .ext-gramophone-player > .ext-gramophone-fallback {
-		height: calc(9.625rem + 2px);
+		--gramophone-bar: 9.625rem;
 	}
 
 	:root:not(.client-nojs) .ext-gramophone-player > .ext-gramophone-fallback::before {
@@ -266,48 +268,79 @@ html.skin-theme-clientpref-black .ext-gramophone-tooltip {
 	}
 }
 
-/* Browsers without container queries: approximate with the viewport width
-   (the player script does the same). */
+/* Browsers without container queries. The bar height still follows the
+   player's width: a percentage in padding is of the width of the player, and
+   (34.995rem - 100%) * 9999 is a large length that is positive in the narrow
+   layout and negative in the wide one. The skeleton follows the breakpoints
+   that the script lists on the host (client/src/widths.ts), and the viewport
+   width until the script runs. */
 @supports not (container-type: inline-size) {
-	@media (max-width: 40rem) {
-		:root:not(.client-nojs) .ext-gramophone-player > .ext-gramophone-fallback {
-			height: calc(9.625rem + 2px);
-		}
+	:root:not(.client-nojs) .ext-gramophone-player > .ext-gramophone-fallback {
+		--gramophone-bar: max(
+			min(9.625rem, calc((34.995rem - 100%) * 9999)),
+			min(calc(max(6rem, var(--gramophone-cover-size)) + 1.5rem), calc((100% - 34.995rem) * 9999))
+		);
+	}
 
-		:root:not(.client-nojs) .ext-gramophone-player > .ext-gramophone-fallback::before {
+	@media (max-width: 40rem) {
+		:root:not(.client-nojs) .ext-gramophone-player:not([data-gramophone-under]) > .ext-gramophone-fallback::before {
 			width: 3.5rem;
 			height: 3.5rem;
 		}
 
-		:root:not(.client-nojs) .ext-gramophone-player > .ext-gramophone-fallback::after {
+		:root:not(.client-nojs) .ext-gramophone-player:not([data-gramophone-under]) > .ext-gramophone-fallback::after {
 			top: 2.875rem;
 			left: 5rem;
 		}
 
-		:root:not(.client-nojs) .ext-gramophone-player > .ext-gramophone-fallback > li:first-child {
+		:root:not(.client-nojs) .ext-gramophone-player:not([data-gramophone-under]) > .ext-gramophone-fallback > li:first-child {
 			top: 1.1875rem;
 			left: 5rem;
+		}
+
+		:root:not(.client-nojs) .ext-gramophone-player:not([data-gramophone-under]):not([data-mw-gramophone*='"artist":']):not([data-mw-gramophone*='"album":']) > .ext-gramophone-fallback > li:first-child {
+			top: 1.8125rem;
 		}
 	}
 }
 
-/* Playlist drawer open at load (playlistOpen with more than one track):
-   the rows match the hydrated drawer, at most five visible. */
-:root:not(.client-nojs) .ext-gramophone-player[data-mw-gramophone*='"playlistOpen":true'] > .ext-gramophone-fallback:has(> li + li) {
-	--gramophone-bar: calc(max(6rem, var(--gramophone-cover-size)) + 1.5rem);
-	height: auto;
-	padding: calc(var(--gramophone-bar) + 1px + 0.25rem) 0.25rem 0.25rem;
-	background-image: linear-gradient(var(--gramophone-border), var(--gramophone-border));
-	background-position: 0 var(--gramophone-bar);
-	background-repeat: no-repeat;
-	background-size: 100% 1px;
+:root:not(.client-nojs) .ext-gramophone-player[data-gramophone-under~="34.99"] > .ext-gramophone-fallback::before {
+	width: 3.5rem;
+	height: 3.5rem;
+}
+
+:root:not(.client-nojs) .ext-gramophone-player[data-gramophone-under~="34.99"] > .ext-gramophone-fallback::after {
+	top: 2.875rem;
+	left: 5rem;
+}
+
+:root:not(.client-nojs) .ext-gramophone-player[data-gramophone-under~="34.99"] > .ext-gramophone-fallback > li:first-child {
+	top: 1.1875rem;
+	left: 5rem;
+}
+
+:root:not(.client-nojs) .ext-gramophone-player[data-gramophone-under~="17.99"] > .ext-gramophone-fallback::before {
+	display: none;
+}
+
+:root:not(.client-nojs) .ext-gramophone-player[data-gramophone-under~="17.99"] > .ext-gramophone-fallback::after,
+:root:not(.client-nojs) .ext-gramophone-player[data-gramophone-under~="17.99"] > .ext-gramophone-fallback > li:first-child {
+	left: 0.75rem;
+}
+
+/* Playlist drawer open at load: with more than one track, the rows match the
+   hydrated drawer, at most five visible. The rows give the list its height,
+   so a lone track (positioned as the title) leaves the closed height. */
+:root:not(.client-nojs) .ext-gramophone-player[data-mw-gramophone*='"playlistOpen":true'] > .ext-gramophone-fallback {
+	padding-right: 0.25rem;
+	padding-left: 0.25rem;
 }
 
 :root:not(.client-nojs) .ext-gramophone-player[data-mw-gramophone*='"playlistOpen":true'] > .ext-gramophone-fallback:has(> li + li)::after {
 	display: none;
 }
 
-:root:not(.client-nojs) .ext-gramophone-player[data-mw-gramophone*='"playlistOpen":true'] > .ext-gramophone-fallback:has(> li + li) > li {
+:root:not(.client-nojs) .ext-gramophone-player[data-mw-gramophone*='"playlistOpen":true'] > .ext-gramophone-fallback > li:not(:only-child) {
 	display: block;
 	position: static;
 	height: 2.25rem;
@@ -320,22 +353,21 @@ html.skin-theme-clientpref-black .ext-gramophone-tooltip {
 	white-space: nowrap;
 }
 
-:root:not(.client-nojs) .ext-gramophone-player[data-mw-gramophone*='"playlistOpen":true'] > .ext-gramophone-fallback:has(> li + li) > li:nth-child(n + 6) {
+/* The line under the bar, across the whole card. */
+:root:not(.client-nojs) .ext-gramophone-player[data-mw-gramophone*='"playlistOpen":true'] > .ext-gramophone-fallback > li:first-child:not(:only-child) {
+	box-sizing: content-box;
+	margin: 0 -0.25rem;
+	padding: 0.25rem 0.75rem 0 2.625rem;
+	border-top: 1px solid var(--gramophone-border);
+}
+
+:root:not(.client-nojs) .ext-gramophone-player[data-mw-gramophone*='"playlistOpen":true'] > .ext-gramophone-fallback > li:not(:only-child):last-child,
+:root:not(.client-nojs) .ext-gramophone-player[data-mw-gramophone*='"playlistOpen":true'] > .ext-gramophone-fallback > li:nth-child(5) {
+	margin-bottom: 0.25rem;
+}
+
+:root:not(.client-nojs) .ext-gramophone-player[data-mw-gramophone*='"playlistOpen":true'] > .ext-gramophone-fallback > li:nth-child(n + 6) {
 	display: none;
-}
-
-@container gramophone (max-width: 34.99rem) {
-	:root:not(.client-nojs) .ext-gramophone-player[data-mw-gramophone*='"playlistOpen":true'] > .ext-gramophone-fallback:has(> li + li) {
-		--gramophone-bar: 9.625rem;
-	}
-}
-
-@supports not (container-type: inline-size) {
-	@media (max-width: 40rem) {
-		:root:not(.client-nojs) .ext-gramophone-player[data-mw-gramophone*='"playlistOpen":true'] > .ext-gramophone-fallback:has(> li + li) {
-			--gramophone-bar: 9.625rem;
-		}
-	}
 }
 
 /* No artist or album: the hydrated title stands alone, vertically centred.
@@ -355,12 +387,8 @@ html.skin-theme-clientpref-black .ext-gramophone-tooltip {
 	}
 }
 
-@supports not (container-type: inline-size) {
-	@media (max-width: 40rem) {
-		:root:not(.client-nojs) .ext-gramophone-player:not([data-mw-gramophone*='"artist":']):not([data-mw-gramophone*='"album":']) > .ext-gramophone-fallback > li:first-child {
-			top: 1.8125rem;
-		}
-	}
+:root:not(.client-nojs) .ext-gramophone-player[data-gramophone-under~="34.99"]:not([data-mw-gramophone*='"artist":']):not([data-mw-gramophone*='"album":']) > .ext-gramophone-fallback > li:first-child {
+	top: 1.8125rem;
 }
 
 /* Table-row player: one track in a table cell renders as a 2.5rem pill
@@ -374,6 +402,7 @@ html.skin-theme-clientpref-black .ext-gramophone-tooltip {
 
 :root:not(.client-nojs) :is(td, th) .ext-gramophone-player:has(> .ext-gramophone-fallback > li:only-child) > .ext-gramophone-fallback {
 	height: var(--gramophone-row-height);
+	padding: 0;
 	border: 0;
 	border-radius: 9999px;
 	background: var(--gramophone-muted);
@@ -426,6 +455,7 @@ html.skin-theme-clientpref-black .ext-gramophone-tooltip {
 
 	:root:not(.client-nojs) :is(td, th) .ext-gramophone-player > .ext-gramophone-fallback {
 		height: var(--gramophone-row-height);
+		padding: 0;
 		border: 0;
 		border-radius: 9999px;
 		background: var(--gramophone-muted);

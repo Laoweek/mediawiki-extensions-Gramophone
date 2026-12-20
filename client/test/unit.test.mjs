@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import * as esbuild from 'esbuild';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { readFile } from 'node:fs/promises';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -27,6 +28,7 @@ const { parseLrc, activeLine, readCapped, MAX_BYTES, MAX_ENTRIES, MAX_CHARS } = 
 const { parseConfig } = await load('config.ts');
 const { exists, hideIfMissing, onMissing } = await load('exists.ts');
 const { isDark, palette, contrast } = await load('colors.ts');
+const { BREAKPOINTS, underRules } = await load('widths.ts');
 globalThis.window.setTimeout = setTimeout;
 const { onVolume, setVolume } = await load('volume.ts');
 const { playState } = await load('engine.ts');
@@ -461,5 +463,26 @@ test('playState: the data-gramophone-state value', () => {
 	assert.deepEqual(
 		[at({}), at({ wantsPlay: true, waiting: true }), at({ wantsPlay: true }), at({ time: 12 }), at({ blocked: true }), at({ failure: 'load', time: 12 })],
 		['idle', 'loading', 'playing', 'paused', 'blocked', 'error'],
+	);
+});
+
+test('widths: every container breakpoint has a rule set for browsers without container queries', async () => {
+	const files = ['src/styles/player.css', 'src/styles/player-narrow.css', 'src/styles/row.css', 'src/players.ts', '../resources/ext.gramophone.styles.css'];
+	for (const file of files) {
+		const text = await readFile(path.join(here, '..', file), 'utf8');
+		for (const m of text.matchAll(/@container[^({]*\(max-width: ?([\d.]+)rem\)/g)) {
+			assert.ok(BREAKPOINTS.includes(Number(m[1])), `${file}: ${m[1]}rem is not in BREAKPOINTS`);
+			// The placeholder styles are not rewritten: they need their own rules.
+			if (file.endsWith('.styles.css')) assert.ok(text.includes(`[data-gramophone-under~="${m[1]}"]`), `${file}: ${m[1]}rem has no data-gramophone-under rule`);
+		}
+	}
+});
+
+test('widths: underRules keys container query rules on the host breakpoint list', () => {
+	const css = '.a{color:red}@container (max-width:34.99rem){.b,.c{top:0}@container (max-width: 5.49rem){.d{left:0}}@media (hover:hover){.e{right:0}}}';
+	const under = (n) => `:host([data-gramophone-under~="${n}"]) `;
+	assert.equal(
+		underRules(css),
+		`.a{color:red}${under(34.99)}.b,${under(34.99)}.c{top:0}${under(5.49)}.d{left:0}@media (hover:hover){${under(34.99)}.e{right:0}}`,
 	);
 });

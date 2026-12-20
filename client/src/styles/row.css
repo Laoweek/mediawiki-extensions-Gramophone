@@ -232,6 +232,16 @@
 	}
 }
 
+/* Browsers without container queries have no inline-size containment either:
+   without this the content would widen table columns and floats once the
+   player mounts, where the placeholder did not. */
+@supports not (container-type: inline-size) {
+	.pill {
+		width: 0;
+		min-width: 100%;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.play {
 		transition: none;

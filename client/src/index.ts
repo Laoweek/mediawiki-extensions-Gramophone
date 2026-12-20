@@ -17,6 +17,7 @@ import { mountButton } from './button';
 import { prune } from './engine';
 import { hideIfMissing } from './exists';
 import { h, report } from './util';
+import { watchWidth } from './widths';
 import type * as Players from './players';
 
 // ext.gramophone.player reuses these modules through require('ext.gramophone'). build.mjs reads this list.
@@ -29,6 +30,7 @@ export * from './styles';
 export * from './tooltip';
 export * from './util';
 export * from './volume';
+export * from './widths';
 
 const SELECTOR = '.ext-gramophone[data-mw-gramophone]';
 const seen = new WeakSet<Element>();
@@ -234,8 +236,11 @@ export function mount(scope: ParentNode): void {
 		try {
 			const cfg = parseConfig(host);
 			if (!cfg || !cfg.tracks.length) continue;
-			// Start loading the player code now, so it is there when the host comes into view.
-			if (cfg.mode === 'player') withPlayers(() => undefined);
+			if (cfg.mode === 'player') {
+				// Start loading the player code now, so it is there when the host comes into view.
+				withPlayers(() => undefined);
+				watchWidth(host);
+			}
 			const lazily = !cfg.autoPlay;
 			if (lazily) {
 				observePending();
