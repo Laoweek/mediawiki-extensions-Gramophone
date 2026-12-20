@@ -39,18 +39,23 @@ export async function ensureMedia() {
 	await fetchMedia(MEDIA);
 }
 
-export function startServer(port = 8765) {
+/**
+ * Serves the repository root on 127.0.0.1. `substitutes` maps URL paths to `{ type, body }`, served in
+ * place of the file at that path.
+ */
+export function startServer(port = 8765, substitutes = new Map()) {
 	const server = createServer(async (req, res) => {
 		try {
 			const url = new URL(req.url, 'http://localhost');
+			const substitute = substitutes.get(url.pathname);
 			let file = path.normalize(path.join(ROOT, decodeURIComponent(url.pathname)));
 			// The separator keeps out sibling folders whose name starts with ROOT's.
 			if (file !== ROOT && !file.startsWith(ROOT + path.sep)) {
 				res.writeHead(403).end();
 				return;
 			}
-			let info = await stat(file).catch(() => null);
-			if (info && info.isDirectory()) {
+			let info = substitute ? { size: substitute.body.length } : await stat(file).catch(() => null);
+			if (!substitute && info && info.isDirectory()) {
 				file = path.join(file, 'index.html');
 				info = await stat(file).catch(() => null);
 			}
@@ -58,8 +63,12 @@ export function startServer(port = 8765) {
 				res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
 				return;
 			}
+			const send = (start, end) => {
+				if (substitute) res.end(substitute.body.subarray(start, end + 1));
+				else createReadStream(file, { start, end }).pipe(res);
+			};
 			const headers = {
-				'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream',
+				'Content-Type': substitute ? substitute.type : TYPES[path.extname(file)] || 'application/octet-stream',
 				'Accept-Ranges': 'bytes',
 				'Cache-Control': 'no-store',
 			};
@@ -72,11 +81,12 @@ export function startServer(port = 8765) {
 					return;
 				}
 				res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${info.size}`, 'Content-Length': end - start + 1 });
-				createReadStream(file, { start, end }).pipe(res);
+				send(start, end);
 				return;
 			}
 			res.writeHead(200, { ...headers, 'Content-Length': info.size });
 			if (req.method === 'HEAD') res.end();
+			else if (substitute) res.end(substitute.body);
 			else createReadStream(file).pipe(res);
 		} catch (e) {
 			res.writeHead(500).end(String(e));

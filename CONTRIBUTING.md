@@ -51,11 +51,18 @@ Run what matches your change. Each must pass before a pull request is merged.
 | --- | --- | --- |
 | PHP, `extension.json`, `i18n/` | `scripts/php-test.sh` | ends `all PHP checks passed` |
 | `client/` or `resources/` | `cd client && pnpm check && pnpm demo && pnpm visual` | ends `N/N checks passed` with both numbers equal |
+| `client/` or `resources/` | `cd client && pnpm rl-minify && pnpm compat --rl && pnpm compat:2021 --rl` | each run ends `N/N checks passed` with both numbers equal |
 | anything | `cd dev && ./setup.sh && node check.mjs` | ends `all checks passed` |
 
+`pnpm visual` checks the player in Google Chrome. `pnpm compat` checks what readers do with it in
+the latest Google Chrome, Firefox and WebKit, and `pnpm compat:2021` in the oldest browsers of
+Baseline 2021 (Chrome and Edge 96, Firefox 95, Safari 15.2): Chromium 96, Firefox 95 and WebKit 15
+from Playwright's Docker images of that time. Their WebKit is a Linux build, not Safari. Install
+Playwright's Firefox and WebKit once with `node node_modules/playwright-core/cli.js install firefox webkit`.
+
 `scripts/php-test.sh` runs on the `mediawiki:1.47` image, or the one `GRAMOPHONE_PHP_IMAGE` names, for
-example `GRAMOPHONE_PHP_IMAGE=mediawiki:1.47.1 scripts/php-test.sh`. CI runs it and also checks that
-building the bundle and the demo pages leaves the checkout unchanged.
+example `GRAMOPHONE_PHP_IMAGE=mediawiki:1.47.1 scripts/php-test.sh`. CI runs it and the two `compat`
+checks, and also checks that building the bundle and the demo pages leaves the checkout unchanged.
 
 The Security workflow runs on every pull request, on `main` and weekly. It fails on any known
 vulnerability in `client/pnpm-lock.yaml` or `dev/pnpm-lock.yaml` (OSV-Scanner), and on findings

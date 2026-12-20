@@ -35,13 +35,16 @@ a drop-in replacement.
 
 ## Done means green
 
-Needs Docker, `pnpm install` in `client/` and `dev/`, Google Chrome, and network access (the PHP
-check downloads Composer packages, the browser checks download the demo songs on first run).
+Needs Docker, `pnpm install` in `client/` and `dev/`, Google Chrome, Playwright's Firefox and WebKit
+(`node node_modules/playwright-core/cli.js install firefox webkit` in `client/`), and network access
+(the PHP check downloads Composer packages, the browser checks download the demo songs on first
+run, `compat:2021` pulls two Playwright images of about 700 MB each).
 
 | You changed | Run | Pass |
 | --- | --- | --- |
 | PHP, `extension.json`, `i18n/` | `scripts/php-test.sh` | ends `all PHP checks passed` |
 | `client/` or `resources/` | `cd client && pnpm check && pnpm demo && pnpm visual` | exits 0 and ends `N/N checks passed` with both numbers equal |
+| `client/` or `resources/` | `cd client && pnpm rl-minify && pnpm compat --rl && pnpm compat:2021 --rl` | each run ends `N/N checks passed` with both numbers equal |
 | anything at all | `cd dev && ./setup.sh && node check.mjs` | ends `all checks passed` |
 
 `./setup.sh` is idempotent: it starts the wiki and re-saves the pages in `dev/pages/`, so run it

@@ -439,9 +439,10 @@ git -C extensions/Gramophone pull
 
 ## 浏览器支持
 
-Gramophone 面向电脑和手机上的当前版本 Chrome、Edge、Firefox 和 Safari。
-已在 Google Chrome 中使用 Vector、Citizen 和 Minerva 皮肤进行测试。
-较早版本也在 Safari 的浏览器引擎 WebKit 中测试过。Firefox 尚未测试，欢迎反馈。
+Gramophone 支持电脑和手机上的 Chrome、Edge、Firefox 和 Safari，最低可到 Baseline 2021
+的浏览器：Chrome 和 Edge 96、Firefox 95、Safari 15.2。每次改动都会在最新版 Chrome、Firefox
+和 WebKit（Safari 的浏览器引擎）以及 Chromium 96、Firefox 95 和 WebKit 15 中测试。
+也已在 Google Chrome 中使用 Vector、Citizen 和 Minerva 皮肤进行测试。欢迎反馈。
 
 禁用 JavaScript 或浏览器无法运行播放器时，页面会显示普通的音频文件链接。
 

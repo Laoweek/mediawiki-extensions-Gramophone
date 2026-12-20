@@ -466,9 +466,11 @@ repository page.
 
 ## Browser support
 
-Gramophone is built for current Chrome, Edge, Firefox and Safari, on computers and phones. It is
-tested in Google Chrome with the skins Vector, Citizen and Minerva. An earlier version was also
-tested in WebKit, the engine of Safari. Firefox has not been tested yet. Reports are welcome.
+Gramophone works in Chrome, Edge, Firefox and Safari on computers and phones, back to the
+browsers of Baseline 2021: Chrome and Edge 96, Firefox 95 and Safari 15.2. Each change is tested
+in the latest Chrome, Firefox and WebKit (the engine of Safari), and in Chromium 96, Firefox 95
+and WebKit 15. It is also tested in Google Chrome with the skins Vector, Citizen and Minerva.
+Reports are welcome.
 
 Without JavaScript, or in a browser that cannot run the player, the page shows plain links to
 the audio files.

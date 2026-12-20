@@ -18,6 +18,8 @@
     "media": "node ../scripts/demo-media.mjs demo/media",
     "serve": "node scripts/serve.mjs",
     "visual": "node scripts/visual-check.mjs",
+    "compat": "node scripts/compat-check.mjs",
+    "compat:2021": "sh scripts/compat-2021.sh",
     "readme-shots": "node scripts/readme-shots.mjs"
   },
   "devDependencies": {
